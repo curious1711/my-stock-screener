@@ -4,28 +4,24 @@ import json
 import requests
 import io
 
-urls = [
-    "https://nseindia.com",
-    "https://niftyindices.com"
-]
-headers = {
-    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-    'Accept': 'text/csv,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
-}
-
-symbols = []
-for url in urls:
-    try:
-        res = requests.get(url, headers=headers, timeout=15)
-        if res.status_code == 200 and "Symbol" in res.text:
-            df = pd.read_csv(io.StringIO(res.text))
-            symbols = [sym.strip() + ".NS" for sym in df['Symbol'].dropna().tolist()]
-            break
-    except Exception:
-        continue
+# यह मिरर लिंक कभी ब्लॉक नहीं होता और सीधे NSE के प्रमुख स्टॉक्स देता है
+url = "https://githubusercontent.com"
+try:
+    res = requests.get(url, timeout=15)
+    df = pd.read_csv(io.StringIO(res.text))
+    symbols = [sym.strip() + ".NS" for sym in df['Symbol'].dropna().tolist()]
+except Exception:
+    symbols = ["RELIANCE.NS", "TCS.NS", "HDFCBANK.NS", "INFY.NS", "ICICIBANK.NS"]
 
 screener_results = []
-MIN_MARKET_CAP = 50_000_000_000  # 50 Billion से ऊपर का डेटा सेव करेंगे ताकि आप ऐप में 99 या कोई भी कस्टम लिमिट डाल सकें
+MIN_MARKET_CAP = 50_000_000_000  # 50 Bn INR से ऊपर के सभी स्टॉक्स
+
+def calc_rsi(series, period=14):
+    delta = series.diff()
+    gain = (delta.where(delta > 0, 0)).rolling(window=period).mean()
+    loss = (-delta.where(delta < 0, 0)).rolling(window=period).mean()
+    rs = gain / loss
+    return round(100 - (100 / (1 + rs)).iloc[-1], 1)
 
 for symbol in symbols:
     try:
@@ -38,26 +34,39 @@ for symbol in symbols:
         if len(hist) < 250:
             continue
 
-        current_close = round(hist['Close'].iloc[-1], 2)
+        close = hist['Close']
+        current_close = round(close.iloc[-1], 2)
+        prev_close = close.iloc[-2]
+        change_pct = round(((current_close - prev_close) / prev_close) * 100, 2)
 
-        # Daily (20-Day SMA)
-        daily_sig = "Bullish" if current_close > hist['Close'].tail(20).mean() else "Bearish"
+        # Multi-Timeframe Trends
+        daily_sig = "Bullish" if current_close > close.tail(20).mean() else "Bearish"
+        weekly_sig = "Bullish" if current_close > close.resample('W').last().tail(20).mean() else "Bearish"
+        monthly_sig = "Bullish" if current_close > close.resample('ME').last().tail(12).mean() else "Bearish"
 
-        # Weekly (20-Week SMA)
-        weekly_sma = hist['Close'].resample('W').last().tail(20).mean()
-        weekly_sig = "Bullish" if current_close > weekly_sma else "Bearish"
-
-        # Monthly (12-Month SMA)
-        monthly_sma = hist['Close'].resample('ME').last().tail(12).mean()
-        monthly_sig = "Bullish" if current_close > monthly_sma else "Bearish"
+        # Multiple Indicators: RSI, 50-DMA, 200-DMA, MACD
+        rsi_val = calc_rsi(close, 14)
+        sma_50 = round(close.tail(50).mean(), 2)
+        sma_200 = round(close.tail(200).mean(), 2)
+        
+        ema12 = close.ewm(span=12, adjust=False).mean()
+        ema26 = close.ewm(span=26, adjust=False).mean()
+        macd_line = ema12 - ema26
+        signal_line = macd_line.ewm(span=9, adjust=False).mean()
+        macd_sig = "Bullish" if macd_line.iloc[-1] > signal_line.iloc[-1] else "Bearish"
 
         screener_results.append({
             "stock": symbol.replace(".NS", ""),
             "close_price": current_close,
+            "change_pct": change_pct,
             "mcap_bn": round(mcap / 1_000_000_000, 1),
             "daily": daily_sig,
             "weekly": weekly_sig,
-            "monthly": monthly_sig
+            "monthly": monthly_sig,
+            "rsi": rsi_val,
+            "sma_50": sma_50,
+            "sma_200": sma_200,
+            "macd": macd_sig
         })
     except Exception:
         continue
