@@ -2,49 +2,81 @@
     {
         "stock": "RELIANCE",
         "close_price": 1327.1,
-        "sma_20": 1355.79,
-        "signal": "Bearish"
+        "mcap_bn": 17958.9,
+        "daily": "Bearish",
+        "weekly": "Bullish",
+        "monthly": "Bullish"
     },
     {
         "stock": "TCS",
         "close_price": 2667.1,
-        "sma_20": 2501.14,
-        "signal": "Bullish"
+        "mcap_bn": 9649.8,
+        "daily": "Bullish",
+        "weekly": "Bullish",
+        "monthly": "Bullish"
     },
     {
         "stock": "HDFCBANK",
         "close_price": 870.9,
-        "sma_20": 838.81,
-        "signal": "Bullish"
+        "mcap_bn": 13442.3,
+        "daily": "Bullish",
+        "weekly": "Bullish",
+        "monthly": "Bullish"
     },
     {
         "stock": "INFY",
         "close_price": 1228.9,
-        "sma_20": 1151.72,
-        "signal": "Bullish"
+        "mcap_bn": 4977.9,
+        "daily": "Bullish",
+        "weekly": "Bullish",
+        "monthly": "Bullish"
     },
     {
         "stock": "ICICIBANK",
         "close_price": 1666.5,
-        "sma_20": 1620.19,
-        "signal": "Bullish"
+        "mcap_bn": 11975.7,
+        "daily": "Bullish",
+        "weekly": "Bullish",
+        "monthly": "Bullish"
     },
     {
         "stock": "SBIN",
         "close_price": 1123.0,
-        "sma_20": 1119.28,
-        "signal": "Bullish"
+        "mcap_bn": 10366.0,
+        "daily": "Bullish",
+        "weekly": "Bullish",
+        "monthly": "Bullish"
     },
     {
         "stock": "BHARTIARTL",
         "close_price": 2033.8,
-        "sma_20": 2100.72,
-        "signal": "Bearish"
+        "mcap_bn": 12689.8,
+        "daily": "Bearish",
+        "weekly": "Bullish",
+        "monthly": "Bullish"
     },
     {
         "stock": "ITC",
         "close_price": 301.8,
-        "sma_20": 298.48,
-        "signal": "Bullish"
+        "mcap_bn": 3782.4,
+        "daily": "Bullish",
+        "weekly": "Bullish",
+        "monthly": "Bullish"
+    },
+    {
+        "stock": "LT",
+        "close_price": 4160.0,
+        "mcap_bn": 5723.7,
+        "daily": "Bullish",
+        "weekly": "Bullish",
+        "monthly": "Bullish"
+    },
+    {
+        "stock": "AXISBANK",
+        "close_price": 1427.0,
+        "mcap_bn": 4446.0,
+        "daily": "Bullish",
+        "weekly": "Bullish",
+        "monthly": "Bullish"
     }
 ]
