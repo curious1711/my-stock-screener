@@ -364,6 +364,19 @@
         "macd": "Bearish"
     },
     {
+        "stock": "POWERGRID",
+        "close_price": 262.6,
+        "change_pct": -1.02,
+        "mcap_bn": 2442.3,
+        "daily": "Bearish",
+        "weekly": "Bullish",
+        "monthly": "Bearish",
+        "rsi": 54.2,
+        "sma_50": 257.45,
+        "sma_200": 278.29,
+        "macd": "Bearish"
+    },
+    {
         "stock": "WIPRO",
         "close_price": 202.36,
         "change_pct": 0.73,
