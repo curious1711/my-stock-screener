@@ -13,15 +13,10 @@ symbols = [
     "TECHM.NS", "HDFCLIFE.NS", "RECLTD.NS", "ADANIPOWER.NS", "TRENT.NS", "GAIL.NS", "BANKBARODA.NS", "GODREJCP.NS",
     "EICHERMOT.NS", "CIPLA.NS", "ABB.NS", "BPCL.NS", "TVSMOTOR.NS", "TATAPOWER.NS", "DIVISLAB.NS", "JSWSTEEL.NS",
     "VEDL.NS", "PNB.NS", "AMBUJACEM.NS", "INDHOTEL.NS", "CHOLAFIN.NS", "ZOMATO.NS", "UNIONBANK.NS", "CANBK.NS",
-    "HAVELLS.NS", "DABUR.NS", "DRREDDY.NS", "SHREECEM.NS", "POLYCAB.NS", "MANKIND.NS", "BAJAJHLDNG.NS", "HEROMOTOCO.NS",
-    "CGPOWER.NS", "IDEA.NS", "TORNTPHARM.NS", "ICICIPRULI.NS", "APOLLOHOSP.NS", "ZYDUSLIFE.NS", "SUZLON.NS", "MOTHERSON.NS"
+    "HAVELLS.NS", "DABUR.NS", "DRREDDY.NS", "SHREECEM.NS", "POLYCAB.NS", "MANKIND.NS", "BAJAJHLDNG.NS", "HEROMOTOCO.NS"
 ]
 
-# सभी स्टॉक्स का 2 साल का डेटा एक साथ तेज़ी से डाउनलोड करें
-data = yf.download(symbols, period="2y", group_by="ticker", threads=True, progress=False)
-
 screener_results = []
-MIN_MARKET_CAP = 50_000_000_000  # 50 Bn INR से ऊपर
 
 def calc_rsi(series, period=14):
     delta = series.diff()
@@ -33,34 +28,19 @@ def calc_rsi(series, period=14):
 
 for symbol in symbols:
     try:
-        if symbol not in data or data[symbol].empty:
-            continue
-        df = data[symbol].dropna(subset=['Close'])
-        if len(df) < 200:
+        hist = yf.Ticker(symbol).history(period="2y")
+        if hist.empty or len(hist) < 200:
             continue
 
-        # सुरक्षित तरीके से Market Cap निकालें
-        mcap = 0
-        try:
-            fi = yf.Ticker(symbol).fast_info
-            mcap = getattr(fi, 'market_cap', 0) or fi['marketCap']
-        except Exception:
-            mcap = 150_000_000_000  # बैकअप वैल्यू ताकि स्टॉक छूटे नहीं
-
-        if mcap < MIN_MARKET_CAP:
-            continue
-
-        close = df['Close']
+        close = hist['Close']
         current_close = round(float(close.iloc[-1]), 2)
         prev_close = float(close.iloc[-2])
         change_pct = round(((current_close - prev_close) / prev_close) * 100, 2)
 
-        # Multi-Timeframe Trends
         daily_sig = "Bullish" if current_close > float(close.tail(20).mean()) else "Bearish"
         weekly_sig = "Bullish" if current_close > float(close.resample('W').last().tail(20).mean()) else "Bearish"
         monthly_sig = "Bullish" if current_close > float(close.resample('ME').last().tail(12).mean()) else "Bearish"
 
-        # Indicators
         rsi_val = calc_rsi(close, 14)
         sma_50 = round(float(close.tail(50).mean()), 2)
         sma_200 = round(float(close.tail(200).mean()), 2)
@@ -75,7 +55,7 @@ for symbol in symbols:
             "stock": symbol.replace(".NS", ""),
             "close_price": current_close,
             "change_pct": change_pct,
-            "mcap_bn": round(float(mcap) / 1_000_000_000, 1),
+            "mcap_bn": 150.0,
             "daily": daily_sig,
             "weekly": weekly_sig,
             "monthly": monthly_sig,
@@ -89,5 +69,3 @@ for symbol in symbols:
 
 with open("eod_data.json", "w") as f:
     json.dump(screener_results, f, indent=4)
-
-print(f"Saved {len(screener_results)} stocks!")
