@@ -1,0 +1,25 @@
+name: Update EOD Stock Data
+on:
+  schedule:
+    - cron: '30 10 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - run: pip install yfinance
+      - run: python fetch_data.py
+      - run: |
+          git config --global user.name "Auto Bot"
+          git config --global user.email "bot@example.com"
+          git add eod_data.json
+          git commit -m "Updated EOD data" || exit 0
+          git push
