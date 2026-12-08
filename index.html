@@ -5,31 +5,32 @@
 <title>Pro Nifty Terminal</title>
 <style>
 body{font-family:'Segoe UI',Arial,sans-serif;background:#090d16;color:#f8fafc;margin:0;padding:15px}
-.layout{display:grid;grid-template-columns:260px 1fr 260px;gap:16px;max-width:1400px;margin:auto;align-items:start}
+.layout{display:grid;grid-template-columns:250px 1fr 250px;gap:16px;max-width:1400px;margin:auto;align-items:start}
 @media(max-width:1050px){.layout{grid-template-columns:1fr}}
-.side-box{background:#111827;border:1px solid #1f2937;border-radius:12px;padding:14px;margin-bottom:14px;box-shadow:0 4px 12px rgba(0,0,0,0.3)}
+.side-box{background:#111827;border:1px solid #1f2937;border-radius:12px;padding:14px;margin-bottom:14px}
 .side-title{font-size:13px;font-weight:bold;color:#38bdf8;margin-bottom:10px;display:flex;justify-content:space-between;border-bottom:1px solid #1f2937;padding-bottom:6px}
 .mini-row{display:flex;justify-content:space-between;align-items:center;padding:6px 4px;border-bottom:1px solid #1f2937;font-size:12px;cursor:pointer;border-radius:4px}
 .mini-row:hover{background:#1e293b}
 .bar-wrap{height:10px;background:#7f1d1d;border-radius:6px;overflow:hidden;display:flex;margin:8px 0}
-.bar-fill{background:#10b981;height:100%;transition:0.4s}
+.bar-fill{background:#10b981;height:100%}
 h1{text-align:center;background:linear-gradient(90deg,#38bdf8,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin:2px 0;font-size:24px}
 .sub{text-align:center;color:#94a3b8;font-size:12px;margin-bottom:14px}
 .panel{background:#111827;padding:14px;border-radius:12px;border:1px solid #1f2937;margin-bottom:14px}
 .srch{width:100%;padding:10px;margin-bottom:10px;border:1px solid #334155;border-radius:8px;background:#090d16;color:#fff;box-sizing:border-box}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:10px}
 label{display:block;font-size:11px;color:#94a3b8;margin-bottom:3px}
 select,input{width:100%;padding:7px;border:1px solid #334155;border-radius:6px;background:#090d16;color:#fff;box-sizing:border-box;font-size:12px}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
-.btn{flex:1;min-width:95px;padding:8px;border:none;border-radius:6px;font-weight:bold;cursor:pointer;color:#fff;background:#1e293b;font-size:12px}
+.btn{flex:1;min-width:90px;padding:8px;border:none;border-radius:6px;font-weight:bold;cursor:pointer;color:#fff;background:#1e293b;font-size:12px}
 .b-bull{background:#065f46;color:#6ee7b7}.b-bear{background:#7f1d1d;color:#fca5a5}
 .b-wl{background:#854d0e;color:#fde047}.b-wl.active{background:#eab308;color:#0f172a}
-.cnt{color:#38bdf8;font-weight:bold;margin-bottom:10px;font-size:13px}
-.card{background:#111827;padding:14px;margin-bottom:10px;border-radius:10px;border:1px solid #1f2937;transition:0.15s}
+.b-csv{background:#1d4ed8;color:#bfdbfe}
+.cnt{color:#38bdf8;font-weight:bold;margin-bottom:10px;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.card{background:#111827;padding:14px;margin-bottom:10px;border-radius:10px;border:1px solid #1f2937}
 .card:hover{border-color:#38bdf8}
 .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.star{background:none;border:none;font-size:19px;cursor:pointer;padding:0 6px 0 0;color:#475569}
-.star.saved{color:#facc15}
+.star{background:none;border:none;font-size:19px;cursor:pointer;padding:0 6px 0 0;color:#475569}.star.saved{color:#facc15}
+.sec-tag{background:#1e293b;color:#94a3b8;font-size:10px;padding:2px 6px;border-radius:4px;margin-left:6px}
 .bdgs{display:flex;gap:6px;margin-bottom:8px}
 .bdg{flex:1;text-align:center;padding:4px;border-radius:5px;font-size:11px;font-weight:bold}
 .bull{background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3)}
@@ -37,38 +38,33 @@ select,input{width:100%;padding:7px;border:1px solid #334155;border-radius:6px;b
 .ind{display:flex;justify-content:space-between;font-size:12px;color:#94a3b8;border-top:1px solid #1f2937;padding-top:8px;align-items:center;flex-wrap:wrap;gap:6px}
 .cbtn{background:linear-gradient(90deg,#0284c7,#2563eb);color:#fff;border:none;padding:5px 12px;border-radius:5px;cursor:pointer;font-weight:bold}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:99;justify-content:center;align-items:center;padding:15px}
-.mbox{background:#111827;width:100%;max-width:850px;border-radius:12px;border:1px solid #334155;overflow:hidden}
-.mhead{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#090d16;border-bottom:1px solid #1f2937}
-.ohlc{background:#0b1120;padding:8px 16px;font-size:12px;color:#cbd5e1;border-bottom:1px solid #1f2937}
-.tf{background:#1e293b;color:#fff;border:none;padding:5px 12px;border-radius:5px;cursor:pointer;font-size:12px;font-weight:bold}
+.mbox{background:#111827;width:100%;max-width:880px;border-radius:12px;border:1px solid #334155;overflow:hidden}
+.mhead{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#090d16;border-bottom:1px solid #1f2937;flex-wrap:wrap;gap:8px}
+.ohlc{background:#0b1120;padding:8px 16px;font-size:12px;color:#cbd5e1;border-bottom:1px solid #1f2937;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.tf{background:#1e293b;color:#fff;border:none;padding:5px 10px;border-radius:5px;cursor:pointer;font-size:12px;font-weight:bold}
 .tf.active{background:#38bdf8;color:#0f172a}
-canvas{width:100%;height:340px;display:block;background:#0b1120;cursor:crosshair;touch-action:none}
+.ema-in{width:45px!important;padding:4px!important;text-align:center;font-weight:bold;color:#facc15!important;border-color:#facc15!important}
+canvas{width:100%;height:380px;display:block;background:#0b1120;cursor:crosshair;touch-action:none}
 </style>
 </head>
 <body>
 <div class="layout">
-<!-- LEFT SIDEBAR -->
 <div>
 <div class="side-box">
 <div class="side-title"><span>📊 मार्केट मूड (Daily)</span><span id="mood-pct">-</span></div>
 <div class="bar-wrap"><div class="bar-fill" id="mood-bar" style="width:50%"></div></div>
-<div style="display:flex;justify-content:space-between;font-size:11px;color:#94a3b8">
-<span id="bull-cnt" style="color:#34d399">Bull: 0</span><span id="bear-cnt" style="color:#f87171">Bear: 0</span>
+<div style="display:flex;justify-content:space-between;font-size:11px;color:#94a3b8"><span id="bull-cnt" style="color:#34d399">Bull: 0</span><span id="bear-cnt" style="color:#f87171">Bear: 0</span></div>
 </div>
-</div>
-<div class="side-box">
-<div class="side-title"><span>🚀 टॉप 5 गेनर्स</span><span>% Chg</span></div>
-<div id="gainers"></div>
-</div>
+<div class="side-box"><div class="side-title"><span>🚀 टॉप 5 गेनर्स</span><span>% Chg</span></div><div id="gainers"></div></div>
 </div>
 
-<!-- CENTER SCREENER -->
 <div>
 <h1>⚡ Nifty Pro Terminal</h1>
-<div class="sub">Watchlist • Multi-Timeframe • Interactive Price Charts</div>
+<div class="sub">Custom EMA • Volume Charts • Sector Filter • CSV Export</div>
 <div class="panel">
 <input id="q" class="srch" placeholder="🔍 स्टॉक खोजें..." onkeyup="run()">
 <div class="grid">
+<div><label>सेक्टर (Sector)</label><select id="fsec" onchange="run()"><option value="ALL">सभी सेक्टर</option></select></div>
 <div><label>Daily</label><select id="fd" onchange="run()"><option value="ALL">सभी</option><option value="Bullish">🟢 Bullish</option><option value="Bearish">🔴 Bearish</option></select></div>
 <div><label>Weekly</label><select id="fw" onchange="run()"><option value="ALL">सभी</option><option value="Bullish">🟢 Bullish</option><option value="Bearish">🔴 Bearish</option></select></div>
 <div><label>Monthly</label><select id="fm" onchange="run()"><option value="ALL">सभी</option><option value="Bullish">🟢 Bullish</option><option value="Bearish">🔴 Bearish</option></select></div>
@@ -80,38 +76,45 @@ canvas{width:100%;height:340px;display:block;background:#0b1120;cursor:crosshair
 <button class="btn b-wl" id="wlb" onclick="onlyWL=!onlyWL;this.classList.toggle('active',onlyWL);run()">⭐ Watchlist (<span id="wlc">0</span>)</button>
 <button class="btn b-bull" onclick="pre('Bullish')">🟢 तीनों Bullish</button>
 <button class="btn b-bear" onclick="pre('Bearish')">🔴 तीनों Bearish</button>
+<button class="btn b-csv" onclick="dlCSV()">📥 Excel/CSV</button>
 <button class="btn" onclick="rst()">🔄 रीसेट</button>
 </div>
 </div>
-<div class="cnt" id="cnt">डेटा लोड हो रहा है...</div>
+<div class="cnt"><span id="cnt">डेटा लोड हो रहा है...</span></div>
 <div id="list"></div>
 </div>
 
-<!-- RIGHT SIDEBAR -->
 <div>
-<div class="side-box">
-<div class="side-title"><span>⭐ मेरी Watchlist</span><span id="wlc2">0</span></div>
-<div id="wl-side"><span style="font-size:11px;color:#64748b">किसी स्टॉक पर ☆ दबाकर जोड़ें</span></div>
-</div>
-<div class="side-box">
-<div class="side-title"><span>🔻 टॉप 5 लूज़र्स</span><span>% Chg</span></div>
-<div id="losers"></div>
-</div>
+<div class="side-box"><div class="side-title"><span>⭐ मेरी Watchlist</span><span id="wlc2">0</span></div><div id="wl-side"><span style="font-size:11px;color:#64748b">किसी स्टॉक पर ☆ दबाकर जोड़ें</span></div></div>
+<div class="side-box"><div class="side-title"><span>🔻 टॉप 5 लूज़र्स</span><span>% Chg</span></div><div id="losers"></div></div>
 </div>
 </div>
 
 <div class="modal" id="mod"><div class="mbox">
-<div class="mhead"><strong id="mt" style="color:#38bdf8">Chart</strong><div><button class="tf active" id="bd" onclick="stf('d')">Daily</button> <button class="tf" id="bw" onclick="stf('w')">Weekly</button> <button class="tf" id="bm" onclick="stf('m')">Monthly</button> <button onclick="document.getElementById('mod').style.display='none'" style="background:#ef4444;color:#fff;border:none;padding:5px 12px;border-radius:5px;cursor:pointer;font-weight:bold;margin-left:6px">✖</button></div></div>
-<div class="ohlc" id="ohlc">चार्ट पर उंगली/माउस ले जाएं कीमत देखने के लिए</div>
-<canvas id="cv" width="820" height="340"></canvas>
+<div class="mhead">
+<strong id="mt" style="color:#38bdf8">Chart</strong>
+<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+<span style="font-size:11px;color:#facc15">EMA 1:</span><input type="number" id="ema1" class="ema-in" value="20" onchange="drw(-1)">
+<span style="font-size:11px;color:#c084fc">EMA 2:</span><input type="number" id="ema2" class="ema-in" style="color:#c084fc!important;border-color:#c084fc!important" value="50" onchange="drw(-1)">
+<button class="tf active" id="bd" onclick="stf('d')">Daily</button>
+<button class="tf" id="bw" onclick="stf('w')">Weekly</button>
+<button class="tf" id="bm" onclick="stf('m')">Monthly</button>
+<button onclick="document.getElementById('mod').style.display='none'" style="background:#ef4444;color:#fff;border:none;padding:5px 10px;border-radius:5px;cursor:pointer;font-weight:bold">✖</button>
+</div>
+</div>
+<div class="ohlc"><span id="ohlc">चार्ट पर उंगली/माउस ले जाएं कीमत देखने के लिए</span><span id="ema-leg" style="font-weight:bold"></span></div>
+<canvas id="cv" width="850" height="380"></canvas>
 </div></div>
 
 <script>
-let S=[],cs=null,ctf='d',onlyWL=false,WL=JSON.parse(localStorage.getItem('my_wl')||'[]');
+let S=[],curList=[],cs=null,ctf='d',onlyWL=false,WL=JSON.parse(localStorage.getItem('my_wl')||'[]');
 const g=id=>document.getElementById(id);
-fetch('./eod_data.json?t='+Date.now()).then(r=>r.json()).then(d=>{S=d;buildSidebars();run()}).catch(e=>{g('cnt').innerText='❌ Error: '+e.message});
-function buildSidebars(){
-const b=S.filter(x=>x.daily==='Bullish').length, tot=S.length||1, pct=Math.round((b/tot)*100);
+fetch('./eod_data.json?t='+Date.now()).then(r=>r.json()).then(d=>{S=d;init();run()}).catch(e=>{g('cnt').innerText='❌ Error: '+e.message});
+
+function init(){
+const secs=[...new Set(S.map(x=>x.sector).filter(Boolean))].sort();
+g('fsec').innerHTML='<option value="ALL">सभी सेक्टर</option>'+secs.map(s=>'<option value="'+s+'">'+s+'</option>').join('');
+const b=S.filter(x=>x.daily==='Bullish').length, pct=Math.round((b/(S.length||1))*100);
 g('mood-pct').innerText=pct+'% Bull';g('mood-bar').style.width=pct+'%';g('bull-cnt').innerText='Bull: '+b;g('bear-cnt').innerText='Bear: '+(S.length-b);
 const sorted=[...S].sort((a,b)=>b.change_pct-a.change_pct);
 g('gainers').innerHTML=sorted.slice(0,5).map(x=>'<div class="mini-row" onclick="och(\''+x.stock+'\')"><b>'+x.stock+'</b><span style="color:#4ade80">+'+x.change_pct+'%</span></div>').join('');
@@ -125,28 +128,62 @@ g('wl-side').innerHTML=wlStocks.length?wlStocks.map(x=>'<div class="mini-row" on
 }
 function star(s){WL=WL.includes(s)?WL.filter(x=>x!==s):[...WL,s];localStorage.setItem('my_wl',JSON.stringify(WL));updateWLUI();run()}
 function pre(t){g('fd').value=t;g('fw').value=t;g('fm').value=t;run()}
-function rst(){g('q').value='';onlyWL=false;g('wlb').classList.remove('active');pre('ALL');g('fmc').value=g('frs').value='ALL';g('fcap').value='99';run()}
+function rst(){g('q').value='';g('fsec').value='ALL';onlyWL=false;g('wlb').classList.remove('active');pre('ALL');g('fmc').value=g('frs').value='ALL';g('fcap').value='99';run()}
+
 function run(){
-const q=g('q').value.toUpperCase(),d=g('fd').value,w=g('fw').value,m=g('fm').value,mc=g('fmc').value,rs=g('frs').value,cap=parseFloat(g('fcap').value)||0;
-const res=S.filter(s=>(!onlyWL||WL.includes(s.stock))&&s.stock.includes(q)&&(onlyWL||(s.mcap_bn||0)>=cap)&&(d==='ALL'||s.daily===d)&&(w==='ALL'||s.weekly===w)&&(m==='ALL'||s.monthly===m)&&(mc==='ALL'||s.macd===mc)&&(rs!=='GT60'||s.rsi>60)&&(rs!=='LT40'||s.rsi<40));
-g('cnt').innerText='📊 कुल '+res.length+' स्टॉक्स मिले';
-g('list').innerHTML=res.map(s=>'<div class="card"><div class="row"><div><button class="star '+(WL.includes(s.stock)?'saved':'')+'" onclick="star(\''+s.stock+'\')">'+(WL.includes(s.stock)?'★':'☆')+'</button><strong style="font-size:17px">'+s.stock+'</strong> <span style="color:#94a3b8;font-size:12px">(MCap: ₹'+s.mcap_bn+' Bn)</span></div><div style="text-align:right"><strong>₹'+s.close_price+'</strong> <span style="color:'+(s.change_pct>=0?'#4ade80':'#f87171')+';font-size:12px">('+s.change_pct+'%)</span></div></div><div class="bdgs"><div class="bdg '+(s.daily==='Bullish'?'bull':'bear')+'">D: '+s.daily+'</div><div class="bdg '+(s.weekly==='Bullish'?'bull':'bear')+'">W: '+s.weekly+'</div><div class="bdg '+(s.monthly==='Bullish'?'bull':'bear')+'">M: '+s.monthly+'</div></div><div class="ind"><span>RSI: <b style="color:#fff">'+s.rsi+'</b></span><span>MACD: <b style="color:'+(s.macd==='Bullish'?'#34d399':'#f87171')+'">'+s.macd+'</b></span><span>50D: <b style="color:#fff">₹'+s.sma_50+'</b></span><span>200D: <b style="color:#fff">₹'+s.sma_200+'</b></span><button class="cbtn" onclick="och(\''+s.stock+'\')">🕯️ Chart</button></div></div>').join('');
+const q=g('q').value.toUpperCase(),sec=g('fsec').value,d=g('fd').value,w=g('fw').value,m=g('fm').value,mc=g('fmc').value,rs=g('frs').value,cap=parseFloat(g('fcap').value)||0;
+curList=S.filter(s=>(!onlyWL||WL.includes(s.stock))&&(sec==='ALL'||s.sector===sec)&&s.stock.includes(q)&&(onlyWL||(s.mcap_bn||0)>=cap)&&(d==='ALL'||s.daily===d)&&(w==='ALL'||s.weekly===w)&&(m==='ALL'||s.monthly===m)&&(mc==='ALL'||s.macd===mc)&&(rs!=='GT60'||s.rsi>60)&&(rs!=='LT40'||s.rsi<40));
+g('cnt').innerText='📊 कुल '+curList.length+' स्टॉक्स मिले';
+g('list').innerHTML=curList.map(s=>'<div class="card"><div class="row"><div><button class="star '+(WL.includes(s.stock)?'saved':'')+'" onclick="star(\''+s.stock+'\')">'+(WL.includes(s.stock)?'★':'☆')+'</button><strong style="font-size:17px">'+s.stock+'</strong><span class="sec-tag">'+(s.sector||'NSE')+'</span></div><div style="text-align:right"><strong>₹'+s.close_price+'</strong> <span style="color:'+(s.change_pct>=0?'#4ade80':'#f87171')+';font-size:12px">('+s.change_pct+'%)</span></div></div><div class="bdgs"><div class="bdg '+(s.daily==='Bullish'?'bull':'bear')+'">D: '+s.daily+'</div><div class="bdg '+(s.weekly==='Bullish'?'bull':'bear')+'">W: '+s.weekly+'</div><div class="bdg '+(s.monthly==='Bullish'?'bull':'bear')+'">M: '+s.monthly+'</div></div><div class="ind"><span>RSI: <b style="color:#fff">'+s.rsi+'</b></span><span>MACD: <b style="color:'+(s.macd==='Bullish'?'#34d399':'#f87171')+'">'+s.macd+'</b></span><span>50D: <b style="color:#fff">₹'+s.sma_50+'</b></span><span>200D: <b style="color:#fff">₹'+s.sma_200+'</b></span><button class="cbtn" onclick="och(\''+s.stock+'\')">🕯️ Chart</button></div></div>').join('');
 }
+
+function dlCSV(){
+if(!curList.length)return;
+const rows=[['Stock','Sector','Price','Change%','Daily','Weekly','Monthly','RSI','MACD','50DMA','200DMA'],...curList.map(s=>[s.stock,s.sector,s.close_price,s.change_pct,s.daily,s.weekly,s.monthly,s.rsi,s.macd,s.sma_50,s.sma_200])];
+const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(rows.map(r=>r.join(',')).join('\n'));a.download='nifty_screener.csv';a.click();
+}
+
+function calcEMA(arr, p){
+if(!p||p<2)return [];
+const k=2/(p+1); let ema=[arr[0]];
+for(let i=1;i<arr.length;i++)ema.push(arr[i]*k+ema[i-1]*(1-k));
+return ema;
+}
+
 function och(s){cs=S.find(x=>x.stock===s);if(cs&&cs.c_d){g('mod').style.display='flex';stf('d')}}
 function stf(t){ctf=t;document.querySelectorAll('.tf').forEach(b=>b.classList.remove('active'));g('b'+t).classList.add('active');g('mt').innerText='🕯️ '+cs.stock+' • '+(t==='d'?'Daily':t==='w'?'Weekly':'Monthly')+' | ₹'+cs.close_price;drw(-1)}
+
 function drw(hi){
 const cv=g('cv'),ctx=cv.getContext('2d'),c=cs['c_'+ctf];ctx.clearRect(0,0,cv.width,cv.height);
-const maxP=Math.max(...c.map(x=>x[2])),minP=Math.min(...c.map(x=>x[3])),pad=45,w=(cv.width-65)/c.length,getY=p=>25+((maxP-p)/(maxP-minP||1))*(cv.height-55);
+const maxP=Math.max(...c.map(x=>x[2])),minP=Math.min(...c.map(x=>x[3])),maxV=Math.max(...c.map(x=>x[5]||1)),pad=48,chartH=cv.height-95,w=(cv.width-68)/c.length;
+const getY=p=>20+((maxP-p)/(maxP-minP||1))*chartH;
+
 ctx.strokeStyle='#1e293b';ctx.fillStyle='#94a3b8';ctx.font='11px Arial';
 for(let i=0;i<=4;i++){let p=minP+(maxP-minP)*(i/4),y=getY(p);ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(cv.width-15,y);ctx.stroke();ctx.fillText('₹'+p.toFixed(0),4,y+4)}
+
 const step=Math.max(1,Math.floor(c.length/6));
-c.forEach((d,i)=>{const x=pad+i*w+w/2,o=getY(d[1]),h=getY(d[2]),l=getY(d[3]),cl=getY(d[4]),b=d[4]>=d[1];ctx.strokeStyle=b?'#22c55e':'#ef4444';ctx.fillStyle=b?'#22c55e':'#ef4444';ctx.beginPath();ctx.moveTo(x,h);ctx.lineTo(x,l);ctx.stroke();ctx.fillRect(x-w*0.3,Math.min(o,cl),w*0.6,Math.max(Math.abs(cl-o),2));if(i%step===0)ctx.fillText(d[0],x-15,cv.height-10)});
-const a=hi>=0?c[hi]:c[c.length-1];
-g('ohlc').innerHTML='📅 <b>'+a[0]+'</b> | O: <b style="color:#fff">₹'+a[1]+'</b> | H: <b style="color:#4ade80">₹'+a[2]+'</b> | L: <b style="color:#f87171">₹'+a[3]+'</b> | C: <b style="color:#38bdf8">₹'+a[4]+'</b>';
-if(hi>=0){const hx=pad+hi*w+w/2,hy=getY(a[4]);ctx.strokeStyle='#38bdf8';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(hx,15);ctx.lineTo(hx,cv.height-25);ctx.moveTo(pad,hy);ctx.lineTo(cv.width-15,hy);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#0284c7';ctx.fillRect(2,hy-9,42,18);ctx.fillStyle='#fff';ctx.fillText('₹'+a[4],5,hy+4)}
+c.forEach((d,i)=>{
+const x=pad+i*w+w/2,o=getY(d[1]),h=getY(d[2]),l=getY(d[3]),cl=getY(d[4]),b=d[4]>=d[1];
+ctx.strokeStyle=b?'#22c55e':'#ef4444';ctx.fillStyle=b?'#22c55e':'#ef4444';
+ctx.beginPath();ctx.moveTo(x,h);ctx.lineTo(x,l);ctx.stroke();
+ctx.fillRect(x-w*0.3,Math.min(o,cl),w*0.6,Math.max(Math.abs(cl-o),2));
+if(d[5]){const vh=((d[5]/maxV)*45);ctx.fillStyle=b?'rgba(34,197,94,0.35)':'rgba(239,68,68,0.35)';ctx.fillRect(x-w*0.3,cv.height-22-vh,w*0.6,vh)}
+if(i%step===0)ctx.fillText(d[0],x-15,cv.height-6);
+});
+
+const closes=c.map(x=>x[4]), p1=parseInt(g('ema1').value), p2=parseInt(g('ema2').value);
+const drawLine=(vals,col)=>{if(!vals.length)return;ctx.strokeStyle=col;ctx.lineWidth=1.8;ctx.beginPath();vals.forEach((v,i)=>{const x=pad+i*w+w/2,y=getY(v);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y)});ctx.stroke();ctx.lineWidth=1};
+const e1=calcEMA(closes,p1), e2=calcEMA(closes,p2);
+drawLine(e1,'#facc15'); drawLine(e2,'#c084fc');
+
+const a=hi>=0?c[hi]:c[c.length-1], idx=hi>=0?hi:c.length-1;
+g('ohlc').innerHTML='📅 <b>'+a[0]+'</b> | O:<b>₹'+a[1]+'</b> H:<b style="color:#4ade80">₹'+a[2]+'</b> L:<b style="color:#f87171">₹'+a[3]+'</b> C:<b style="color:#38bdf8">₹'+a[4]+'</b>';
+g('ema-leg').innerHTML=(e1.length?'<span style="color:#facc15">EMA'+p1+': ₹'+e1[idx].toFixed(1)+'</span> ':'')+(e2.length?'<span style="color:#c084fc">EMA'+p2+': ₹'+e2[idx].toFixed(1)+'</span>':'');
+
+if(hi>=0){const hx=pad+hi*w+w/2,hy=getY(a[4]);ctx.strokeStyle='#38bdf8';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(hx,15);ctx.lineTo(hx,cv.height-22);ctx.moveTo(pad,hy);ctx.lineTo(cv.width-15,hy);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#0284c7';ctx.fillRect(2,hy-9,44,18);ctx.fillStyle='#fff';ctx.fillText('₹'+a[4],4,hy+4)}
 }
 const cvEl=g('cv');
-function mv(x){if(!cs)return;const r=cvEl.getBoundingClientRect(),c=cs['c_'+ctf],w=(cvEl.width-65)/c.length,i=Math.floor(((x-r.left)*(cvEl.width/r.width)-45)/w);if(i>=0&&i<c.length)drw(i)}
+function mv(x){if(!cs)return;const r=cvEl.getBoundingClientRect(),c=cs['c_'+ctf],w=(cvEl.width-68)/c.length,i=Math.floor(((x-r.left)*(cvEl.width/r.width)-48)/w);if(i>=0&&i<c.length)drw(i)}
 cvEl.addEventListener('mousemove',e=>mv(e.clientX));cvEl.addEventListener('touchmove',e=>{e.preventDefault();mv(e.touches[0].clientX)},{passive:false});
 </script>
 </body>
