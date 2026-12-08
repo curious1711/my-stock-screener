@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pro Nifty 500 Screener & Charts</title>
+    <title>Pro Nifty Screener & Charts</title>
     <style>
         :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --border: #334155; }
         body { font-family: 'Segoe UI', Arial, sans-serif; background-color: var(--bg); color: var(--text); margin: 0; padding: 15px; }
         .container { max-width: 900px; margin: 0 auto; }
         header { text-align: center; padding: 10px 0 20px; }
-        h1 { margin: 0; font-size: 24px; background: linear-gradient(90deg, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        h1 { margin: 0; font-size: 24px; color: #38bdf8; }
         .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
         
         .panel { background: var(--card); padding: 16px; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 16px; }
@@ -19,16 +19,14 @@
         .field select, .field input { width: 100%; padding: 8px; border: 1px solid var(--border); border-radius: 6px; background: #0f172a; color: white; font-size: 13px; box-sizing: border-box; }
         
         .presets { display: flex; gap: 8px; flex-wrap: wrap; }
-        .btn { flex: 1; padding: 9px; border: none; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; background: #334155; color: white; transition: 0.2s; }
-        .btn:hover { opacity: 0.9; }
+        .btn { flex: 1; padding: 9px; border: none; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; background: #334155; color: white; }
         .btn-bull { background: #065f46; color: #6ee7b7; border: 1px solid #059669; }
         .btn-bear { background: #7f1d1d; color: #fca5a5; border: 1px solid #dc2626; }
         
-        .count-bar { font-size: 13px; color: #38bdf8; font-weight: bold; margin-bottom: 12px; }
-        .card { background: var(--card); padding: 16px; margin-bottom: 12px; border-radius: 12px; border: 1px solid var(--border); transition: transform 0.15s; }
-        .card:hover { border-color: #38bdf8; }
+        .count-bar { font-size: 14px; color: #38bdf8; font-weight: bold; margin-bottom: 12px; }
+        .card { background: var(--card); padding: 16px; margin-bottom: 12px; border-radius: 12px; border: 1px solid var(--border); }
         .top-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
-        .stock-name { font-size: 18px; font-weight: bold; color: #fff; display: flex; align-items: center; gap: 8px; }
+        .stock-name { font-size: 18px; font-weight: bold; color: #fff; }
         .mcap { font-size: 12px; color: var(--muted); margin-top: 2px; }
         .price-box { text-align: right; }
         .price { font-size: 18px; font-weight: bold; }
@@ -42,21 +40,19 @@
         
         .ind-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 10px; flex-wrap: wrap; gap: 8px; }
         .ind-item span { color: white; font-weight: bold; }
-        .chart-btn { background: #0284c7; color: white; border: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: bold; cursor: pointer; }
-        .chart-btn:hover { background: #0369a1; }
+        .chart-btn { background: #0284c7; color: white; border: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: bold; cursor: pointer; text-decoration: none; }
 
-        /* Chart Modal */
-        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 1000; justify-content: center; align-items: center; padding: 15px; box-sizing: border-box; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.88); z-index: 1000; justify-content: center; align-items: center; padding: 15px; box-sizing: border-box; }
         .modal-content { background: var(--card); width: 100%; max-width: 850px; height: 500px; border-radius: 12px; border: 1px solid var(--border); display: flex; flex-direction: column; overflow: hidden; }
         .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: #0f172a; border-bottom: 1px solid var(--border); }
         .close-btn { background: #ef4444; color: white; border: none; padding: 5px 12px; border-radius: 6px; font-weight: bold; cursor: pointer; }
-        #tv-chart { flex: 1; width: 100%; }
+        iframe { flex: 1; width: 100%; border: none; }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>⚡ Nifty 500 Pro Screener</h1>
+            <h1>⚡ Nifty Pro Stock Screener</h1>
             <div class="sub">Multi-Timeframe • RSI & MACD • Live Candlestick Charts</div>
         </header>
 
@@ -100,8 +96,8 @@
                     <label>RSI (14) फिल्टर</label>
                     <select id="f-rsi" onchange="applyFilters()">
                         <option value="ALL">सभी (Any)</option>
-                        <option value="GT60">🔥 RSI &gt; 60 (Strong)</option>
-                        <option value="LT40">❄️ RSI &lt; 40 (Weak/Oversold)</option>
+                        <option value="GT60">🔥 RSI &gt; 60</option>
+                        <option value="LT40">❄️ RSI &lt; 40</option>
                     </select>
                 </div>
                 <div class="field">
@@ -121,25 +117,35 @@
         <div id="stock-list"></div>
     </div>
 
-    <!-- Candlestick Chart Modal -->
     <div class="modal" id="chartModal">
         <div class="modal-content">
             <div class="modal-header">
-                <strong id="modalTitle">Stock Chart</strong>
+                <strong id="modalTitle">Candlestick Chart</strong>
                 <button class="close-btn" onclick="closeChart()">✖ बंद करें</button>
             </div>
-            <div id="tv-chart"></div>
+            <iframe id="chartFrame" src=""></iframe>
         </div>
     </div>
 
-    <script src="https://tradingview.com"></script>
     <script>
         let allStocks = [];
 
-        fetch('eod_data.json')
-            .then(res => res.json())
-            .then(data => { allStocks = data; applyFilters(); })
-            .catch(() => { document.getElementById('count-bar').innerText = "डेटा लोड नहीं हुआ। पहले Actions चलाएं।"; });
+        fetch('eod_data.json?t=' + Date.now())
+            .then(res => {
+                if (!res.ok) throw new Error('File not found');
+                return res.json();
+            })
+            .then(data => {
+                if (!data || data.length === 0) {
+                    document.getElementById('count-bar').innerText = "⚠️ डेटा फाइल खाली है। कृपया fetch_data.py चेक करें।";
+                    return;
+                }
+                allStocks = data;
+                applyFilters();
+            })
+            .catch(err => {
+                document.getElementById('count-bar').innerText = "❌ एरर: " + err.message;
+            });
 
         function setPreset(trend) {
             document.getElementById('f-daily').value = trend;
