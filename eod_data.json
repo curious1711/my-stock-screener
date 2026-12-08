@@ -1,0 +1,50 @@
+[
+    {
+        "stock": "RELIANCE",
+        "close_price": 1327.1,
+        "sma_20": 1355.79,
+        "signal": "Bearish"
+    },
+    {
+        "stock": "TCS",
+        "close_price": 2667.1,
+        "sma_20": 2501.14,
+        "signal": "Bullish"
+    },
+    {
+        "stock": "HDFCBANK",
+        "close_price": 870.9,
+        "sma_20": 838.81,
+        "signal": "Bullish"
+    },
+    {
+        "stock": "INFY",
+        "close_price": 1228.9,
+        "sma_20": 1151.72,
+        "signal": "Bullish"
+    },
+    {
+        "stock": "ICICIBANK",
+        "close_price": 1666.5,
+        "sma_20": 1620.19,
+        "signal": "Bullish"
+    },
+    {
+        "stock": "SBIN",
+        "close_price": 1123.0,
+        "sma_20": 1119.28,
+        "signal": "Bullish"
+    },
+    {
+        "stock": "BHARTIARTL",
+        "close_price": 2033.8,
+        "sma_20": 2100.72,
+        "signal": "Bearish"
+    },
+    {
+        "stock": "ITC",
+        "close_price": 301.8,
+        "sma_20": 298.48,
+        "signal": "Bullish"
+    }
+]
