@@ -5,60 +5,49 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pro Nifty Screener & Charts</title>
     <style>
-        :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --border: #334155; }
-        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: var(--bg); color: var(--text); margin: 0; padding: 15px; }
+        body { font-family: Arial, sans-serif; background-color: #0f172a; color: #f8fafc; margin: 0; padding: 15px; }
         .container { max-width: 900px; margin: 0 auto; }
-        header { text-align: center; padding: 10px 0 20px; }
-        h1 { margin: 0; font-size: 24px; color: #38bdf8; }
-        .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
-        
-        .panel { background: var(--card); padding: 16px; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 16px; }
-        .search-box { width: 100%; padding: 12px; margin-bottom: 12px; border: 1px solid var(--border); border-radius: 8px; background: #0f172a; color: white; font-size: 15px; box-sizing: border-box; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; margin-bottom: 12px; }
-        .field label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
-        .field select, .field input { width: 100%; padding: 8px; border: 1px solid var(--border); border-radius: 6px; background: #0f172a; color: white; font-size: 13px; box-sizing: border-box; }
-        
+        h1 { text-align: center; font-size: 22px; color: #38bdf8; margin-bottom: 5px; }
+        .sub { text-align: center; color: #94a3b8; font-size: 13px; margin-bottom: 15px; }
+        .panel { background: #1e293b; padding: 15px; border-radius: 12px; border: 1px solid #334155; margin-bottom: 15px; }
+        .search-box { width: 100%; padding: 11px; margin-bottom: 12px; border: 1px solid #334155; border-radius: 8px; background: #0f172a; color: white; font-size: 15px; box-sizing: border-box; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 12px; }
+        .field label { display: block; font-size: 11px; color: #94a3b8; margin-bottom: 4px; font-weight: bold; }
+        .field select, .field input { width: 100%; padding: 8px; border: 1px solid #334155; border-radius: 6px; background: #0f172a; color: white; font-size: 13px; box-sizing: border-box; }
         .presets { display: flex; gap: 8px; flex-wrap: wrap; }
         .btn { flex: 1; padding: 9px; border: none; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; background: #334155; color: white; }
         .btn-bull { background: #065f46; color: #6ee7b7; border: 1px solid #059669; }
         .btn-bear { background: #7f1d1d; color: #fca5a5; border: 1px solid #dc2626; }
-        
         .count-bar { font-size: 14px; color: #38bdf8; font-weight: bold; margin-bottom: 12px; }
-        .card { background: var(--card); padding: 16px; margin-bottom: 12px; border-radius: 12px; border: 1px solid var(--border); }
+        .card { background: #1e293b; padding: 15px; margin-bottom: 12px; border-radius: 12px; border: 1px solid #334155; }
         .top-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
         .stock-name { font-size: 18px; font-weight: bold; color: #fff; }
-        .mcap { font-size: 12px; color: var(--muted); margin-top: 2px; }
+        .mcap { font-size: 12px; color: #94a3b8; margin-top: 2px; }
         .price-box { text-align: right; }
         .price { font-size: 18px; font-weight: bold; }
         .chg-pos { color: #4ade80; font-size: 12px; font-weight: bold; }
         .chg-neg { color: #f87171; font-size: 12px; font-weight: bold; }
-        
         .badges { display: flex; gap: 6px; margin-bottom: 10px; }
         .badge { flex: 1; text-align: center; padding: 5px 0; border-radius: 6px; font-size: 11px; font-weight: bold; }
         .bull { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
         .bear { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
-        
-        .ind-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 10px; flex-wrap: wrap; gap: 8px; }
+        .ind-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #94a3b8; border-top: 1px solid #334155; padding-top: 10px; flex-wrap: wrap; gap: 8px; }
         .ind-item span { color: white; font-weight: bold; }
-        .chart-btn { background: #0284c7; color: white; border: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: bold; cursor: pointer; text-decoration: none; }
-
+        .chart-btn { background: #0284c7; color: white; border: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: bold; cursor: pointer; }
         .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.88); z-index: 1000; justify-content: center; align-items: center; padding: 15px; box-sizing: border-box; }
-        .modal-content { background: var(--card); width: 100%; max-width: 850px; height: 500px; border-radius: 12px; border: 1px solid var(--border); display: flex; flex-direction: column; overflow: hidden; }
-        .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: #0f172a; border-bottom: 1px solid var(--border); }
+        .modal-content { background: #1e293b; width: 100%; max-width: 850px; height: 500px; border-radius: 12px; border: 1px solid #334155; display: flex; flex-direction: column; overflow: hidden; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: #0f172a; border-bottom: 1px solid #334155; }
         .close-btn { background: #ef4444; color: white; border: none; padding: 5px 12px; border-radius: 6px; font-weight: bold; cursor: pointer; }
         iframe { flex: 1; width: 100%; border: none; }
     </style>
 </head>
 <body>
     <div class="container">
-        <header>
-            <h1>⚡ Nifty Pro Stock Screener</h1>
-            <div class="sub">Multi-Timeframe • RSI & MACD • Live Candlestick Charts</div>
-        </header>
+        <h1>⚡ Nifty Pro Stock Screener</h1>
+        <div class="sub">Multi-Timeframe • RSI & MACD • Live Candlestick Charts</div>
 
         <div class="panel">
-            <input type="text" id="search" class="search-box" placeholder="🔍 स्टॉक खोजें (जैसे RELIANCE, TATAMOTORS)..." onkeyup="applyFilters()">
-            
+            <input type="text" id="search" class="search-box" placeholder="🔍 स्टॉक खोजें..." onkeyup="applyFilters()">
             <div class="grid">
                 <div class="field">
                     <label>Daily (20-DMA)</label>
@@ -93,7 +82,7 @@
                     </select>
                 </div>
                 <div class="field">
-                    <label>RSI (14) फिल्टर</label>
+                    <label>RSI (14)</label>
                     <select id="f-rsi" onchange="applyFilters()">
                         <option value="ALL">सभी (Any)</option>
                         <option value="GT60">🔥 RSI &gt; 60</option>
@@ -105,7 +94,6 @@
                     <input type="number" id="f-mcap" value="99" onkeyup="applyFilters()" onchange="applyFilters()">
                 </div>
             </div>
-
             <div class="presets">
                 <button class="btn btn-bull" onclick="setPreset('Bullish')">🟢 तीनों Bullish</button>
                 <button class="btn btn-bear" onclick="setPreset('Bearish')">🔴 तीनों Bearish</button>
@@ -129,22 +117,18 @@
 
     <script>
         let allStocks = [];
-
-        fetch('eod_data.json?t=' + Date.now())
-            .then(res => {
-                if (!res.ok) throw new Error('File not found');
-                return res.json();
-            })
+        fetch('eod_data.json?v=' + Date.now())
+            .then(res => res.json())
             .then(data => {
                 if (!data || data.length === 0) {
-                    document.getElementById('count-bar').innerText = "⚠️ डेटा फाइल खाली है। कृपया fetch_data.py चेक करें।";
+                    document.getElementById('count-bar').innerText = "⚠️ डेटा फाइल खाली है।";
                     return;
                 }
                 allStocks = data;
                 applyFilters();
             })
-            .catch(err => {
-                document.getElementById('count-bar').innerText = "❌ एरर: " + err.message;
+            .catch(() => {
+                document.getElementById('count-bar').innerText = "⚠️ डेटा लोड नहीं हो सका।";
             });
 
         function setPreset(trend) {
@@ -175,3 +159,10 @@
             const minMcap = parseFloat(document.getElementById('f-mcap').value) || 0;
 
             const filtered = allStocks.filter(s => {
+                if (!s.stock.includes(q)) return false;
+                if ((s.mcap_bn || 0) < minMcap) return false;
+                if (dVal !== 'ALL' && s.daily !== dVal) return false;
+                if (wVal !== 'ALL' && s.weekly !== wVal) return false;
+                if (mVal !== 'ALL' && s.monthly !== mVal) return false;
+                if (macdVal !== 'ALL' && s.macd !== macdVal) return false;
+                if (rsiVal === 'GT60' && (s.rsi || 0) <= 60) return false;
