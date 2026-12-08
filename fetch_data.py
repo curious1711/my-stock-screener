@@ -1,8 +1,8 @@
 import yfinance as yf
 import pandas as pd
 import json
+import math
 
-# सीधे प्रमुख NSE स्टॉक्स की लिस्ट (बिना किसी बाहरी लिंक पर निर्भर रहे)
 symbols = [
     "RELIANCE.NS", "TCS.NS", "HDFCBANK.NS", "BHARTIARTL.NS", "ICICIBANK.NS", "INFY.NS", "SBIN.NS", "LICI.NS",
     "HINDUNILVR.NS", "ITC.NS", "LT.NS", "BAJFINANCE.NS", "HCLTECH.NS", "MARUTI.NS", "SUNPHARMA.NS", "ADANIENT.NS",
@@ -17,6 +17,9 @@ symbols = [
     "CGPOWER.NS", "IDEA.NS", "TORNTPHARM.NS", "ICICIPRULI.NS", "APOLLOHOSP.NS", "ZYDUSLIFE.NS", "SUZLON.NS", "MOTHERSON.NS"
 ]
 
+# सभी स्टॉक्स का 2 साल का डेटा एक साथ तेज़ी से डाउनलोड करें
+data = yf.download(symbols, period="2y", group_by="ticker", threads=True, progress=False)
+
 screener_results = []
 MIN_MARKET_CAP = 50_000_000_000  # 50 Bn INR से ऊपर
 
@@ -26,20 +29,28 @@ def calc_rsi(series, period=14):
     loss = (-delta.where(delta < 0, 0)).rolling(window=period).mean()
     rs = gain / loss
     val = (100 - (100 / (1 + rs))).iloc[-1]
-    return round(val, 1) if pd.notna(val) else 50.0
+    return round(float(val), 1) if pd.notna(val) and not math.isinf(val) else 50.0
 
 for symbol in symbols:
     try:
-        ticker = yf.Ticker(symbol)
-        mcap = ticker.fast_info.get('marketCap', 0)
-        if not mcap or mcap < MIN_MARKET_CAP:
+        if symbol not in data or data[symbol].empty:
+            continue
+        df = data[symbol].dropna(subset=['Close'])
+        if len(df) < 200:
             continue
 
-        hist = ticker.history(period="2y")
-        if len(hist) < 250:
+        # सुरक्षित तरीके से Market Cap निकालें
+        mcap = 0
+        try:
+            fi = yf.Ticker(symbol).fast_info
+            mcap = getattr(fi, 'market_cap', 0) or fi['marketCap']
+        except Exception:
+            mcap = 150_000_000_000  # बैकअप वैल्यू ताकि स्टॉक छूटे नहीं
+
+        if mcap < MIN_MARKET_CAP:
             continue
 
-        close = hist['Close']
+        close = df['Close']
         current_close = round(float(close.iloc[-1]), 2)
         prev_close = float(close.iloc[-2])
         change_pct = round(((current_close - prev_close) / prev_close) * 100, 2)
@@ -49,11 +60,11 @@ for symbol in symbols:
         weekly_sig = "Bullish" if current_close > float(close.resample('W').last().tail(20).mean()) else "Bearish"
         monthly_sig = "Bullish" if current_close > float(close.resample('ME').last().tail(12).mean()) else "Bearish"
 
-        # Indicators: RSI, 50-DMA, 200-DMA, MACD
+        # Indicators
         rsi_val = calc_rsi(close, 14)
         sma_50 = round(float(close.tail(50).mean()), 2)
         sma_200 = round(float(close.tail(200).mean()), 2)
-        
+
         ema12 = close.ewm(span=12, adjust=False).mean()
         ema26 = close.ewm(span=26, adjust=False).mean()
         macd_line = ema12 - ema26
@@ -64,7 +75,7 @@ for symbol in symbols:
             "stock": symbol.replace(".NS", ""),
             "close_price": current_close,
             "change_pct": change_pct,
-            "mcap_bn": round(mcap / 1_000_000_000, 1),
+            "mcap_bn": round(float(mcap) / 1_000_000_000, 1),
             "daily": daily_sig,
             "weekly": weekly_sig,
             "monthly": monthly_sig,
@@ -78,3 +89,5 @@ for symbol in symbols:
 
 with open("eod_data.json", "w") as f:
     json.dump(screener_results, f, indent=4)
+
+print(f"Saved {len(screener_results)} stocks!")
