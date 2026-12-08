@@ -16,7 +16,9 @@ symbols = [
     "HAVELLS.NS", "DABUR.NS", "DRREDDY.NS", "SHREECEM.NS", "POLYCAB.NS", "MANKIND.NS", "BAJAJHLDNG.NS", "HEROMOTOCO.NS"
 ]
 
+data = yf.download(symbols, period="2y", group_by="ticker", threads=True, progress=False)
 screener_results = []
+MIN_MARKET_CAP = 50_000_000_000
 
 def calc_rsi(series, period=14):
     delta = series.diff()
@@ -28,11 +30,23 @@ def calc_rsi(series, period=14):
 
 for symbol in symbols:
     try:
-        hist = yf.Ticker(symbol).history(period="2y")
-        if hist.empty or len(hist) < 200:
+        if symbol not in data or data[symbol].empty:
+            continue
+        df = data[symbol].dropna(subset=['Close'])
+        if len(df) < 200:
             continue
 
-        close = hist['Close']
+        mcap = 150_000_000_000
+        try:
+            fi = yf.Ticker(symbol).fast_info
+            mcap = getattr(fi, 'market_cap', 0) or fi['marketCap'] or 150_000_000_000
+        except Exception:
+            pass
+
+        if mcap < MIN_MARKET_CAP:
+            continue
+
+        close = df['Close']
         current_close = round(float(close.iloc[-1]), 2)
         prev_close = float(close.iloc[-2])
         change_pct = round(((current_close - prev_close) / prev_close) * 100, 2)
@@ -51,21 +65,33 @@ for symbol in symbols:
         signal_line = macd_line.ewm(span=9, adjust=False).mean()
         macd_sig = "Bullish" if float(macd_line.iloc[-1]) > float(signal_line.iloc[-1]) else "Bearish"
 
+        # पिछले 45 दिनों का कैंडलस्टिक डेटा [Date, Open, High, Low, Close]
+        candles = []
+        for idx, row in df.tail(45).iterrows():
+            candles.append([
+                idx.strftime('%d %b'),
+                round(float(row['Open']), 1),
+                round(float(row['High']), 1),
+                round(float(row['Low']), 1),
+                round(float(row['Close']), 1)
+            ])
+
         screener_results.append({
             "stock": symbol.replace(".NS", ""),
             "close_price": current_close,
             "change_pct": change_pct,
-            "mcap_bn": 150.0,
+            "mcap_bn": round(float(mcap) / 1_000_000_000, 1),
             "daily": daily_sig,
             "weekly": weekly_sig,
             "monthly": monthly_sig,
             "rsi": rsi_val,
             "sma_50": sma_50,
             "sma_200": sma_200,
-            "macd": macd_sig
+            "macd": macd_sig,
+            "candles": candles
         })
     except Exception:
         continue
 
 with open("eod_data.json", "w") as f:
-    json.dump(screener_results, f, indent=4)
+    json.dump(screener_results, f)
