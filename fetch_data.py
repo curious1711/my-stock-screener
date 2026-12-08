@@ -3,22 +3,26 @@ import pandas as pd
 import json
 import math
 
-symbols = [
-    "RELIANCE.NS", "TCS.NS", "HDFCBANK.NS", "BHARTIARTL.NS", "ICICIBANK.NS", "INFY.NS", "SBIN.NS", "LICI.NS",
-    "HINDUNILVR.NS", "ITC.NS", "LT.NS", "BAJFINANCE.NS", "HCLTECH.NS", "MARUTI.NS", "SUNPHARMA.NS", "ADANIENT.NS",
-    "KOTAKBANK.NS", "TITAN.NS", "ONGC.NS", "TATAMOTORS.NS", "NTPC.NS", "AXISBANK.NS", "ADANIPORTS.NS", "DMART.NS",
-    "ULTRACEMCO.NS", "ASIANPAINT.NS", "COALINDIA.NS", "BAJAJFINSV.NS", "BAJAJ-AUTO.NS", "POWERGRID.NS", "WIPRO.NS",
-    "M&M.NS", "NESTLEIND.NS", "IOC.NS", "JIOFIN.NS", "HAL.NS", "DLF.NS", "IRFC.NS", "VBL.NS", "TATASTEEL.NS",
-    "SIEMENS.NS", "SBILIFE.NS", "GRASIM.NS", "PIDILITIND.NS", "BEL.NS", "HINDZINC.NS", "PFC.NS", "INDIGO.NS",
-    "TECHM.NS", "HDFCLIFE.NS", "RECLTD.NS", "ADANIPOWER.NS", "TRENT.NS", "GAIL.NS", "BANKBARODA.NS", "GODREJCP.NS",
-    "EICHERMOT.NS", "CIPLA.NS", "ABB.NS", "BPCL.NS", "TVSMOTOR.NS", "TATAPOWER.NS", "DIVISLAB.NS", "JSWSTEEL.NS",
-    "VEDL.NS", "PNB.NS", "AMBUJACEM.NS", "INDHOTEL.NS", "CHOLAFIN.NS", "ZOMATO.NS", "UNIONBANK.NS", "CANBK.NS",
-    "HAVELLS.NS", "DABUR.NS", "DRREDDY.NS", "SHREECEM.NS", "POLYCAB.NS", "MANKIND.NS", "BAJAJHLDNG.NS", "HEROMOTOCO.NS"
-]
+sectors = {
+    "RELIANCE.NS": "Energy", "ONGC.NS": "Energy", "NTPC.NS": "Energy", "POWERGRID.NS": "Energy", "COALINDIA.NS": "Energy",
+    "IOC.NS": "Energy", "BPCL.NS": "Energy", "GAIL.NS": "Energy", "ADANIPOWER.NS": "Energy", "TATAPOWER.NS": "Energy",
+    "TCS.NS": "IT", "INFY.NS": "IT", "HCLTECH.NS": "IT", "WIPRO.NS": "IT", "TECHM.NS": "IT",
+    "HDFCBANK.NS": "Banking", "ICICIBANK.NS": "Banking", "SBIN.NS": "Banking", "KOTAKBANK.NS": "Banking", "AXISBANK.NS": "Banking",
+    "BANKBARODA.NS": "Banking", "PNB.NS": "Banking", "UNIONBANK.NS": "Banking", "CANBK.NS": "Banking",
+    "LICI.NS": "Finance", "BAJFINANCE.NS": "Finance", "BAJAJFINSV.NS": "Finance", "JIOFIN.NS": "Finance", "SBILIFE.NS": "Finance",
+    "PFC.NS": "Finance", "HDFCLIFE.NS": "Finance", "RECLTD.NS": "Finance", "CHOLAFIN.NS": "Finance", "ICICIPRULI.NS": "Finance", "BAJAJHLDNG.NS": "Finance",
+    "MARUTI.NS": "Auto", "TATAMOTORS.NS": "Auto", "BAJAJ-AUTO.NS": "Auto", "M&M.NS": "Auto", "EICHERMOT.NS": "Auto", "TVSMOTOR.NS": "Auto", "HEROMOTOCO.NS": "Auto", "MOTHERSON.NS": "Auto",
+    "SUNPHARMA.NS": "Pharma", "CIPLA.NS": "Pharma", "DIVISLAB.NS": "Pharma", "DRREDDY.NS": "Pharma", "MANKIND.NS": "Pharma", "TORNTPHARM.NS": "Pharma", "APOLLOHOSP.NS": "Pharma", "ZYDUSLIFE.NS": "Pharma",
+    "HINDUNILVR.NS": "FMCG", "ITC.NS": "FMCG", "NESTLEIND.NS": "FMCG", "VBL.NS": "FMCG", "GODREJCP.NS": "FMCG", "DABUR.NS": "FMCG", "DMART.NS": "Consumer", "TITAN.NS": "Consumer", "TRENT.NS": "Consumer", "ASIANPAINT.NS": "Consumer", "PIDILITIND.NS": "Consumer", "HAVELLS.NS": "Consumer",
+    "TATASTEEL.NS": "Metal", "HINDZINC.NS": "Metal", "JSWSTEEL.NS": "Metal", "VEDL.NS": "Metal", "ADANIENT.NS": "Metal",
+    "LT.NS": "Infra", "ADANIPORTS.NS": "Infra", "ULTRACEMCO.NS": "Infra", "DLF.NS": "Infra", "IRFC.NS": "Infra", "GRASIM.NS": "Infra", "AMBUJACEM.NS": "Infra", "SHREECEM.NS": "Infra",
+    "SIEMENS.NS": "Capital Goods", "BEL.NS": "Capital Goods", "HAL.NS": "Capital Goods", "ABB.NS": "Capital Goods", "POLYCAB.NS": "Capital Goods", "CGPOWER.NS": "Capital Goods", "SUZLON.NS": "Capital Goods",
+    "BHARTIARTL.NS": "Telecom", "IDEA.NS": "Telecom", "INDIGO.NS": "Services", "INDHOTEL.NS": "Services", "ZOMATO.NS": "Services"
+}
 
+symbols = list(sectors.keys())
 data = yf.download(symbols, period="2y", group_by="ticker", threads=True, progress=False)
 screener_results = []
-MIN_MARKET_CAP = 50_000_000_000
 
 def calc_rsi(series, period=14):
     delta = series.diff()
@@ -36,7 +40,8 @@ def make_candles(df_sub, fmt):
             round(float(row['Open']), 1),
             round(float(row['High']), 1),
             round(float(row['Low']), 1),
-            round(float(row['Close']), 1)
+            round(float(row['Close']), 1),
+            int(row['Volume'])
         ])
     return out
 
@@ -55,17 +60,13 @@ for symbol in symbols:
         except Exception:
             pass
 
-        if mcap < MIN_MARKET_CAP:
-            continue
-
         close = df['Close']
         current_close = round(float(close.iloc[-1]), 2)
         prev_close = float(close.iloc[-2])
         change_pct = round(((current_close - prev_close) / prev_close) * 100, 2)
 
-        # Weekly & Monthly OHLC डेटा बनाएं
-        df_w = df.resample('W').agg({'Open': 'first', 'High': 'max', 'Low': 'min', 'Close': 'last'}).dropna()
-        df_m = df.resample('ME').agg({'Open': 'first', 'High': 'max', 'Low': 'min', 'Close': 'last'}).dropna()
+        df_w = df.resample('W').agg({'Open': 'first', 'High': 'max', 'Low': 'min', 'Close': 'last', 'Volume': 'sum'}).dropna()
+        df_m = df.resample('ME').agg({'Open': 'first', 'High': 'max', 'Low': 'min', 'Close': 'last', 'Volume': 'sum'}).dropna()
 
         daily_sig = "Bullish" if current_close > float(close.tail(20).mean()) else "Bearish"
         weekly_sig = "Bullish" if current_close > float(df_w['Close'].tail(20).mean()) else "Bearish"
@@ -83,6 +84,7 @@ for symbol in symbols:
 
         screener_results.append({
             "stock": symbol.replace(".NS", ""),
+            "sector": sectors.get(symbol, "Other"),
             "close_price": current_close,
             "change_pct": change_pct,
             "mcap_bn": round(float(mcap) / 1_000_000_000, 1),
@@ -93,8 +95,8 @@ for symbol in symbols:
             "sma_50": sma_50,
             "sma_200": sma_200,
             "macd": macd_sig,
-            "c_d": make_candles(df.tail(45), '%d %b'),
-            "c_w": make_candles(df_w.tail(45), '%d %b'),
+            "c_d": make_candles(df.tail(90), '%d %b'),
+            "c_w": make_candles(df_w.tail(90), '%d %b'),
             "c_m": make_candles(df_m.tail(24), '%b %y')
         })
     except Exception:
