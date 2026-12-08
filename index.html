@@ -1,148 +1,65 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pro Nifty Screener</title>
-    <script src="https://unpkg.com"></script>
-    <style>
-        body { font-family: Arial, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 15px; }
-        .container { max-width: 900px; margin: 0 auto; }
-        h1 { text-align: center; color: #38bdf8; margin: 5px 0; font-size: 22px; }
-        .sub { text-align: center; color: #94a3b8; font-size: 12px; margin-bottom: 15px; }
-        .panel { background: #1e293b; padding: 14px; border-radius: 12px; border: 1px solid #334155; margin-bottom: 15px; }
-        .search { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #334155; border-radius: 8px; background: #0f172a; color: white; box-sizing: border-box; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-bottom: 10px; }
-        label { display: block; font-size: 11px; color: #94a3b8; margin-bottom: 3px; }
-        select, input { width: 100%; padding: 7px; border: 1px solid #334155; border-radius: 6px; background: #0f172a; color: white; box-sizing: border-box; }
-        .btns { display: flex; gap: 8px; }
-        .btn { flex: 1; padding: 8px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; color: white; background: #334155; }
-        .bull-btn { background: #065f46; color: #6ee7b7; }
-        .bear-btn { background: #7f1d1d; color: #fca5a5; }
-        .count { color: #38bdf8; font-weight: bold; margin-bottom: 10px; font-size: 14px; }
-        .card { background: #1e293b; padding: 14px; margin-bottom: 10px; border-radius: 10px; border: 1px solid #334155; }
-        .row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-        .badges { display: flex; gap: 6px; margin-bottom: 8px; }
-        .badge { flex: 1; text-align: center; padding: 4px; border-radius: 5px; font-size: 11px; font-weight: bold; }
-        .bull { background: #064e3b; color: #34d399; }
-        .bear { background: #7f1d1d; color: #f87171; }
-        .ind { display: flex; justify-content: space-between; font-size: 12px; color: #94a3b8; border-top: 1px solid #334155; padding-top: 8px; align-items: center; flex-wrap: wrap; gap: 6px; }
-        .c-btn { background: #0284c7; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-weight: bold; }
-        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 99; justify-content: center; align-items: center; padding: 15px; }
-        .m-box { background: #1e293b; width: 100%; max-width: 850px; height: 480px; border-radius: 10px; display: flex; flex-direction: column; overflow: hidden; border: 1px solid #334155; }
-        .m-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 15px; background: #0f172a; }
-        #tv-container { flex: 1; width: 100%; }
-    </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pro Nifty Screener</title>
+<style>
+body{font-family:Arial,sans-serif;background:#0f172a;color:#f8fafc;margin:0;padding:15px}
+.box{max-width:900px;margin:auto}
+h1{text-align:center;color:#38bdf8;margin:5px 0;font-size:22px}
+.sub{text-align:center;color:#94a3b8;font-size:12px;margin-bottom:15px}
+.panel{background:#1e293b;padding:14px;border-radius:12px;border:1px solid #334155;margin-bottom:15px}
+.srch{width:100%;padding:10px;margin-bottom:10px;border:1px solid #334155;border-radius:8px;background:#0f172a;color:#fff;box-sizing:border-box}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:10px}
+label{display:block;font-size:11px;color:#94a3b8;margin-bottom:3px}
+select,input{width:100%;padding:7px;border:1px solid #334155;border-radius:6px;background:#0f172a;color:#fff;box-sizing:border-box}
+.btns{display:flex;gap:8px}
+.btn{flex:1;padding:8px;border:none;border-radius:6px;font-weight:bold;cursor:pointer;color:#fff;background:#334155}
+.b-bull{background:#065f46;color:#6ee7b7}.b-bear{background:#7f1d1d;color:#fca5a5}
+.cnt{color:#38bdf8;font-weight:bold;margin-bottom:10px;font-size:14px}
+.card{background:#1e293b;padding:14px;margin-bottom:10px;border-radius:10px;border:1px solid #334155}
+.row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.bdgs{display:flex;gap:6px;margin-bottom:8px}
+.bdg{flex:1;text-align:center;padding:4px;border-radius:5px;font-size:11px;font-weight:bold}
+.bull{background:#064e3b;color:#34d399}.bear{background:#7f1d1d;color:#f87171}
+.ind{display:flex;justify-content:space-between;font-size:12px;color:#94a3b8;border-top:1px solid #334155;padding-top:8px;align-items:center;flex-wrap:wrap;gap:6px}
+.cbtn{background:#0284c7;color:#fff;border:none;padding:5px 10px;border-radius:5px;cursor:pointer;font-weight:bold;text-decoration:none}
+</style>
 </head>
 <body>
-    <div class="container">
-        <h1>⚡ Nifty Pro Stock Screener</h1>
-        <div class="sub">Multi-Timeframe • RSI & MACD • Candlestick Charts</div>
-        <div class="panel">
-            <input type="text" id="q" class="search" placeholder="🔍 स्टॉक खोजें..." onkeyup="run()">
-            <div class="grid">
-                <div><label>Daily</label><select id="fd" onchange="run()"><option value="ALL">सभी</option><option value="Bullish">🟢 Bullish</option><option value="Bearish">🔴 Bearish</option></select></div>
-                <div><label>Weekly</label><select id="fw" onchange="run()"><option value="ALL">सभी</option><option value="Bullish">🟢 Bullish</option><option value="Bearish">🔴 Bearish</option></select></div>
-                <div><label>Monthly</label><select id="fm" onchange="run()"><option value="ALL">सभी</option><option value="Bullish">🟢 Bullish</option><option value="Bearish">🔴 Bearish</option></select></div>
-                <div><label>MACD</label><select id="fmacd" onchange="run()"><option value="ALL">सभी</option><option value="Bullish">🟢 Bullish</option><option value="Bearish">🔴 Bearish</option></select></div>
-                <div><label>RSI (14)</label><select id="frsi" onchange="run()"><option value="ALL">सभी</option><option value="GT60">🔥 RSI > 60</option><option value="LT40">❄️ RSI < 40</option></select></div>
-                <div><label>Min MCap (Bn)</label><input type="number" id="fmcap" value="99" onkeyup="run()" onchange="run()"></div>
-            </div>
-            <div class="btns">
-                <button class="btn bull-btn" onclick="preset('Bullish')">🟢 तीनों Bullish</button>
-                <button class="btn bear-btn" onclick="preset('Bearish')">🔴 तीनों Bearish</button>
-                <button class="btn" onclick="resetF()">🔄 रीसेट</button>
-            </div>
-        </div>
-        <div class="count" id="cnt">डेटा लोड हो रहा है...</div>
-        <div id="list"></div>
-    </div>
-
-    <div class="modal" id="mod">
-        <div class="m-box">
-            <div class="m-head">
-                <strong id="mTitle">Chart</strong>
-                <div style="display:flex; gap:8px;">
-                    <a id="tvLink" href="#" target="_blank" style="background:#0284c7;color:white;text-decoration:none;padding:4px 10px;border-radius:4px;font-size:12px;font-weight:bold;">↗️ Full Chart</a>
-                    <button onclick="closeM()" style="background:#ef4444;color:white;border:none;padding:4px 10px;border-radius:4px;cursor:pointer;font-weight:bold;">✖ बंद</button>
-                </div>
-            </div>
-            <div id="tv-container"></div>
-        </div>
-    </div>
-
-    <script>
-        let stocks = [];
-        fetch('./eod_data.json?v=' + Date.now())
-            .then(r => r.json())
-            .then(data => { stocks = data; run(); })
-            .catch(e => { document.getElementById('cnt').innerText = "❌ डेटा समस्या: " + e.message; });
-
-        function preset(t) {
-            document.getElementById('fd').value = t;
-            document.getElementById('fw').value = t;
-            document.getElementById('fm').value = t;
-            run();
-        }
-
-        function resetF() {
-            document.getElementById('q').value = '';
-            preset('ALL');
-            document.getElementById('fmacd').value = 'ALL';
-            document.getElementById('frsi').value = 'ALL';
-            document.getElementById('fmcap').value = '99';
-            run();
-        }
-
-        function run() {
-            const q = document.getElementById('q').value.toUpperCase();
-            const d = document.getElementById('fd').value;
-            const w = document.getElementById('fw').value;
-            const m = document.getElementById('fm').value;
-            const mc = document.getElementById('fmacd').value;
-            const rs = document.getElementById('frsi').value;
-            const cap = parseFloat(document.getElementById('fmcap').value) || 0;
-
-            const res = stocks.filter(s => {
-                if (!s.stock.includes(q)) return false;
-                if ((s.mcap_bn || 0) < cap) return false;
-                if (d !== 'ALL' && s.daily !== d) return false;
-                if (w !== 'ALL' && s.weekly !== w) return false;
-                if (m !== 'ALL' && s.monthly !== m) return false;
-                if (mc !== 'ALL' && s.macd !== mc) return false;
-                if (rs === 'GT60' && (s.rsi || 0) <= 60) return false;
-                if (rs === 'LT40' && (s.rsi || 100) >= 40) return false;
-                return true;
-            });
-
-            document.getElementById('cnt').innerText = `📊 कुल ${res.length} स्टॉक्स मिले`;
-            document.getElementById('list').innerHTML = res.map(s => `
-                <div class="card">
-                    <div class="row">
-                        <div><strong style="font-size:17px;">${s.stock}</strong> <span style="color:#94a3b8;font-size:12px;">(MCap: ₹${s.mcap_bn} Bn)</span></div>
-                        <div style="text-align:right;"><strong>₹${s.close_price}</strong> <span style="color:${s.change_pct>=0?'#4ade80':'#f87171'};font-size:12px;">(${s.change_pct}%)</span></div>
-                    </div>
-                    <div class="badges">
-                        <div class="badge ${s.daily==='Bullish'?'bull':'bear'}">D: ${s.daily}</div>
-                        <div class="badge ${s.weekly==='Bullish'?'bull':'bear'}">W: ${s.weekly}</div>
-                        <div class="badge ${s.monthly==='Bullish'?'bull':'bear'}">M: ${s.monthly}</div>
-                    </div>
-                    <div class="ind">
-                        <span>RSI: <b style="color:white">${s.rsi}</b></span>
-                        <span>MACD: <b style="color:${s.macd==='Bullish'?'#34d399':'#f87171'}">${s.macd}</b></span>
-                        <span>50D: <b style="color:white">₹${s.sma_50}</b></span>
-                        <span>200D: <b style="color:white">₹${s.sma_200}</b></span>
-                        <button class="c-btn" onclick="openM('${s.stock}', ${s.close_price}, ${s.sma_50}, ${s.sma_200})">🕯️ Chart</button>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function openM(sym, price, s50, s200) {
-            document.getElementById('mod').style.display = 'flex';
-            document.getElementById('mTitle').innerText = '🕯️ ' + sym + ' (₹' + price + ')';
-            document.getElementById('tvLink').href = 'https://tradingview.com' + sym;
-            
-            const box = document.getElementById('tv-container');
-            box.innerHTML = `<div style="padding:30px; text-align:center;">
-                <h3 style="color:#38bdf8; margin-bottom:15px;">📊 ${sym} टेक्निकल लेवल तुलना</h3>
+<div class="box">
+<h1>⚡ Nifty Pro Stock Screener</h1>
+<div class="sub">Multi-Timeframe • RSI & MACD • Live Charts</div>
+<div class="panel">
+<input id="q" class="srch" placeholder="🔍 स्टॉक खोजें..." onkeyup="run()">
+<div class="grid">
+<div><label>Daily</label><select id="fd" onchange="run()"><option value="ALL">सभी</option><option value="Bullish">🟢 Bullish</option><option value="Bearish">🔴 Bearish</option></select></div>
+<div><label>Weekly</label><select id="fw" onchange="run()"><option value="ALL">सभी</option><option value="Bullish">🟢 Bullish</option><option value="Bearish">🔴 Bearish</option></select></div>
+<div><label>Monthly</label><select id="fm" onchange="run()"><option value="ALL">सभी</option><option value="Bullish">🟢 Bullish</option><option value="Bearish">🔴 Bearish</option></select></div>
+<div><label>MACD</label><select id="fmc" onchange="run()"><option value="ALL">सभी</option><option value="Bullish">🟢 Bullish</option><option value="Bearish">🔴 Bearish</option></select></div>
+<div><label>RSI (14)</label><select id="frs" onchange="run()"><option value="ALL">सभी</option><option value="GT60">🔥 RSI > 60</option><option value="LT40">❄️ RSI < 40</option></select></div>
+<div><label>Min MCap (Bn)</label><input type="number" id="fcap" value="99" onkeyup="run()" onchange="run()"></div>
+</div>
+<div class="btns">
+<button class="btn b-bull" onclick="pre('Bullish')">🟢 तीनों Bullish</button>
+<button class="btn b-bear" onclick="pre('Bearish')">🔴 तीनों Bearish</button>
+<button class="btn" onclick="rst()">🔄 रीसेट</button>
+</div>
+</div>
+<div class="cnt" id="cnt">डेटा लोड हो रहा है...</div>
+<div id="list"></div>
+</div>
+<script>
+let S=[];
+fetch('./eod_data.json?t='+Date.now()).then(r=>r.json()).then(d=>{S=d;run()}).catch(e=>{document.getElementById('cnt').innerText='❌ Error: '+e.message});
+function pre(t){document.getElementById('fd').value=t;document.getElementById('fw').value=t;document.getElementById('fm').value=t;run()}
+function rst(){document.getElementById('q').value='';pre('ALL');document.getElementById('fmc').value='ALL';document.getElementById('frs').value='ALL';document.getElementById('fcap').value='99';run()}
+function run(){
+const q=document.getElementById('q').value.toUpperCase(),d=document.getElementById('fd').value,w=document.getElementById('fw').value,m=document.getElementById('fm').value,mc=document.getElementById('fmc').value,rs=document.getElementById('frs').value,cap=parseFloat(document.getElementById('fcap').value)||0;
+const res=S.filter(s=>s.stock.includes(q)&&(s.mcap_bn||0)>=cap&&(d==='ALL'||s.daily===d)&&(w==='ALL'||s.weekly===w)&&(m==='ALL'||s.monthly===m)&&(mc==='ALL'||s.macd===mc)&&(rs!=='GT60'||s.rsi>60)&&(rs!=='LT40'||s.rsi<40));
+document.getElementById('cnt').innerText='📊 कुल '+res.length+' स्टॉक्स मिले';
+document.getElementById('list').innerHTML=res.map(s=>`<div class="card"><div class="row"><div><strong style="font-size:17px">${s.stock}</strong> <span style="color:#94a3b8;font-size:12px">(MCap: ₹${s.mcap_bn} Bn)</span></div><div style="text-align:right"><strong>₹${s.close_price}</strong> <span style="color:${s.change_pct>=0?'#4ade80':'#f87171'};font-size:12px">(${s.change_pct}%)</span></div></div><div class="bdgs"><div class="bdg ${s.daily==='Bullish'?'bull':'bear'}">D: ${s.daily}</div><div class="bdg ${s.weekly==='Bullish'?'bull':'bear'}">W: ${s.weekly}</div><div class="bdg ${s.monthly==='Bullish'?'bull':'bear'}">M: ${s.monthly}</div></div><div class="ind"><span>RSI: <b style="color:#fff">${s.rsi}</b></span><span>MACD: <b style="color:${s.macd==='Bullish'?'#34d399':'#f87171'}">${s.macd}</b></span><span>50D: <b style="color:#fff">₹${s.sma_50}</b></span><span>200D: <b style="color:#fff">₹${s.sma_200}</b></span><a class="cbtn" href="https://tradingview.com{s.stock}" target="_blank">🕯️ Chart ↗</a></div></div>`).join('');
+}
+</script>
+</body>
+</html>
