@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My EOD Stock Screener</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f6f9; margin: 0; padding: 15px; }
+        h2 { text-align: center; color: #1e293b; }
+        .search-box { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; font-size: 16px; }
+        .card { background: white; padding: 15px; margin-bottom: 10px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.08); display: flex; justify-content: space-between; align-items: center; }
+        .stock-name { font-size: 18px; font-weight: bold; color: #0f172a; }
+        .sma { font-size: 13px; color: #64748b; margin-top: 4px; }
+        .price { font-size: 17px; font-weight: bold; text-align: right; }
+        .badge { padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; display: inline-block; margin-top: 5px; }
+        .bullish { background-color: #dcfce7; color: #166534; }
+        .bearish { background-color: #fee2e2; color: #991b1b; }
+    </style>
+</head>
+<body>
+    <h2>📈 EOD Stock Screener</h2>
+    <input type="text" id="search" class="search-box" placeholder="स्टॉक खोजें (जैसे RELIANCE)..." onkeyup="filterStocks()">
+    <div id="stock-list">डेटा लोड हो रहा है...</div>
+
+    <script>
+        let allStocks = [];
+        fetch('eod_data.json')
+            .then(res => res.json())
+            .then(data => { allStocks = data; displayStocks(allStocks); })
+            .catch(() => { document.getElementById('stock-list').innerHTML = "डेटा लोड नहीं हुआ।"; });
+
+        function displayStocks(stocks) {
+            const list = document.getElementById('stock-list');
+            list.innerHTML = "";
+            stocks.forEach(item => {
+                const badgeClass = item.signal === "Bullish" ? "bullish" : "bearish";
+                list.innerHTML += `
+                    <div class="card">
+                        <div>
+                            <div class="stock-name">${item.stock}</div>
+                            <div class="sma">20-DMA: ₹${item.sma_20}</div>
+                        </div>
+                        <div>
+                            <div class="price">₹${item.close_price}</div>
+                            <div class="badge ${badgeClass}">${item.signal}</div>
+                        </div>
+                    </div>`;
+            });
+        }
+
+        function filterStocks() {
+            const query = document.getElementById('search').value.toUpperCase();
+            displayStocks(allStocks.filter(s => s.stock.includes(query)));
+        }
+    </script>
+</body>
+</html>
