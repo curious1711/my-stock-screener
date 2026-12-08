@@ -28,6 +28,18 @@ def calc_rsi(series, period=14):
     val = (100 - (100 / (1 + rs))).iloc[-1]
     return round(float(val), 1) if pd.notna(val) and not math.isinf(val) else 50.0
 
+def make_candles(df_sub, fmt):
+    out = []
+    for idx, row in df_sub.dropna().iterrows():
+        out.append([
+            idx.strftime(fmt),
+            round(float(row['Open']), 1),
+            round(float(row['High']), 1),
+            round(float(row['Low']), 1),
+            round(float(row['Close']), 1)
+        ])
+    return out
+
 for symbol in symbols:
     try:
         if symbol not in data or data[symbol].empty:
@@ -51,9 +63,13 @@ for symbol in symbols:
         prev_close = float(close.iloc[-2])
         change_pct = round(((current_close - prev_close) / prev_close) * 100, 2)
 
+        # Weekly & Monthly OHLC डेटा बनाएं
+        df_w = df.resample('W').agg({'Open': 'first', 'High': 'max', 'Low': 'min', 'Close': 'last'}).dropna()
+        df_m = df.resample('ME').agg({'Open': 'first', 'High': 'max', 'Low': 'min', 'Close': 'last'}).dropna()
+
         daily_sig = "Bullish" if current_close > float(close.tail(20).mean()) else "Bearish"
-        weekly_sig = "Bullish" if current_close > float(close.resample('W').last().tail(20).mean()) else "Bearish"
-        monthly_sig = "Bullish" if current_close > float(close.resample('ME').last().tail(12).mean()) else "Bearish"
+        weekly_sig = "Bullish" if current_close > float(df_w['Close'].tail(20).mean()) else "Bearish"
+        monthly_sig = "Bullish" if current_close > float(df_m['Close'].tail(12).mean()) else "Bearish"
 
         rsi_val = calc_rsi(close, 14)
         sma_50 = round(float(close.tail(50).mean()), 2)
@@ -64,17 +80,6 @@ for symbol in symbols:
         macd_line = ema12 - ema26
         signal_line = macd_line.ewm(span=9, adjust=False).mean()
         macd_sig = "Bullish" if float(macd_line.iloc[-1]) > float(signal_line.iloc[-1]) else "Bearish"
-
-        # पिछले 45 दिनों का कैंडलस्टिक डेटा [Date, Open, High, Low, Close]
-        candles = []
-        for idx, row in df.tail(45).iterrows():
-            candles.append([
-                idx.strftime('%d %b'),
-                round(float(row['Open']), 1),
-                round(float(row['High']), 1),
-                round(float(row['Low']), 1),
-                round(float(row['Close']), 1)
-            ])
 
         screener_results.append({
             "stock": symbol.replace(".NS", ""),
@@ -88,7 +93,9 @@ for symbol in symbols:
             "sma_50": sma_50,
             "sma_200": sma_200,
             "macd": macd_sig,
-            "candles": candles
+            "c_d": make_candles(df.tail(45), '%d %b'),
+            "c_w": make_candles(df_w.tail(45), '%d %b'),
+            "c_m": make_candles(df_m.tail(24), '%b %y')
         })
     except Exception:
         continue
