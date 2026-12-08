@@ -94,7 +94,7 @@
         "stock": "LICI",
         "close_price": 410.0,
         "change_pct": 0.27,
-        "mcap_bn": 2593.2,
+        "mcap_bn": 5186.5,
         "daily": "Bullish",
         "weekly": "Bullish",
         "monthly": "Bullish",
@@ -361,19 +361,6 @@
         "rsi": 38.0,
         "sma_50": 10467.5,
         "sma_200": 10377.9,
-        "macd": "Bearish"
-    },
-    {
-        "stock": "POWERGRID",
-        "close_price": 262.6,
-        "change_pct": -1.02,
-        "mcap_bn": 2442.3,
-        "daily": "Bearish",
-        "weekly": "Bullish",
-        "monthly": "Bearish",
-        "rsi": 54.2,
-        "sma_50": 257.45,
-        "sma_200": 278.29,
         "macd": "Bearish"
     },
     {
