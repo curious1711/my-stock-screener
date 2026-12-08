@@ -3,20 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nifty 500 Pro Screener</title>
+    <title>Nifty 500 Custom Screener</title>
     <style>
         body { font-family: Arial, sans-serif; background-color: #f1f5f9; margin: 0; padding: 15px; }
-        h2 { text-align: center; color: #0f172a; margin-bottom: 5px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        h2 { text-align: center; color: #0f172a; margin-bottom: 4px; }
         .sub { text-align: center; color: #64748b; font-size: 13px; margin-bottom: 15px; }
-        .search-box { width: 100%; padding: 12px; margin-bottom: 10px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; font-size: 15px; }
-        .filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 15px; }
-        .btn { flex: 1 1 30%; padding: 9px 5px; border: none; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; background: #e2e8f0; color: #334155; }
-        .btn.active { background: #0f172a; color: white; }
-        .card { background: white; padding: 14px; margin-bottom: 10px; border-radius: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.06); }
+        .control-panel { background: white; padding: 15px; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); margin-bottom: 15px; }
+        .search-box { width: 100%; padding: 10px 12px; margin-bottom: 12px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; font-size: 15px; }
+        .custom-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 12px; }
+        .field label { display: block; font-size: 11px; font-weight: bold; color: #475569; margin-bottom: 4px; }
+        .field select, .field input { width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; box-sizing: border-box; background: #f8fafc; }
+        .presets { display: flex; gap: 8px; flex-wrap: wrap; }
+        .btn { flex: 1; padding: 8px 10px; border: none; border-radius: 6px; font-size: 12px; font-weight: bold; cursor: pointer; background: #e2e8f0; color: #1e293b; }
+        .btn-bull { background: #dcfce7; color: #166534; }
+        .btn-bear { background: #fee2e2; color: #991b1b; }
+        .count-bar { font-size: 13px; font-weight: bold; color: #475569; margin-bottom: 10px; }
+        .card { background: white; padding: 14px; margin-bottom: 10px; border-radius: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
         .top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-        .stock-name { font-size: 17px; font-weight: bold; color: #0f172a; }
+        .stock-name { font-size: 16px; font-weight: bold; color: #0f172a; }
         .mcap { font-size: 12px; color: #64748b; }
-        .price { font-size: 17px; font-weight: bold; color: #0f172a; }
+        .price { font-size: 16px; font-weight: bold; color: #0f172a; }
         .badges { display: flex; gap: 6px; }
         .badge { flex: 1; text-align: center; padding: 5px 0; border-radius: 6px; font-size: 11px; font-weight: bold; }
         .bull { background: #dcfce7; color: #166534; }
@@ -24,58 +31,95 @@
     </style>
 </head>
 <body>
-    <h2>📈 Nifty 500 Multi-Timeframe</h2>
-    <div class="sub">Market Cap &gt; 99 Billion | Daily • Weekly • Monthly</div>
-    <input type="text" id="search" class="search-box" placeholder="स्टॉक खोजें..." onkeyup="applyFilters()">
-    
-    <div class="filters">
-        <button class="btn active" onclick="setFilter('ALL', this)">सभी (All)</button>
-        <button class="btn" onclick="setFilter('ALL_BULL', this)">🟢 तीनों Bullish</button>
-        <button class="btn" onclick="setFilter('ALL_BEAR', this)">🔴 तीनों Bearish</button>
-        <button class="btn" onclick="setFilter('D_BULL', this)">Daily Bullish</button>
-        <button class="btn" onclick="setFilter('W_BULL', this)">Weekly Bullish</button>
-        <button class="btn" onclick="setFilter('M_BULL', this)">Monthly Bullish</button>
-    </div>
+    <div class="container">
+        <h2>📈 Nifty 500 Custom Screener</h2>
+        <div class="sub">Multi-Timeframe & Market Cap Filter</div>
 
-    <div id="stock-list">डेटा लोड हो रहा है...</div>
+        <div class="control-panel">
+            <input type="text" id="search" class="search-box" placeholder="स्टॉक का नाम खोजें..." onkeyup="applyFilters()">
+            
+            <div class="custom-grid">
+                <div class="field">
+                    <label>Daily ट्रेंड</label>
+                    <select id="f-daily" onchange="applyFilters()">
+                        <option value="ALL">सभी (Any)</option>
+                        <option value="Bullish">🟢 Bullish</option>
+                        <option value="Bearish">🔴 Bearish</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Weekly ट्रेंड</label>
+                    <select id="f-weekly" onchange="applyFilters()">
+                        <option value="ALL">सभी (Any)</option>
+                        <option value="Bullish">🟢 Bullish</option>
+                        <option value="Bearish">🔴 Bearish</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Monthly ट्रेंड</label>
+                    <select id="f-monthly" onchange="applyFilters()">
+                        <option value="ALL">सभी (Any)</option>
+                        <option value="Bullish">🟢 Bullish</option>
+                        <option value="Bearish">🔴 Bearish</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Min Market Cap (Bn ₹)</label>
+                    <input type="number" id="f-mcap" value="99" onkeyup="applyFilters()" onchange="applyFilters()">
+                </div>
+            </div>
+
+            <div class="presets">
+                <button class="btn btn-bull" onclick="setPreset('Bullish')">🟢 तीनों Bullish</button>
+                <button class="btn btn-bear" onclick="setPreset('Bearish')">🔴 तीनों Bearish</button>
+                <button class="btn" onclick="setPreset('ALL')">🔄 रीसेट (All)</button>
+            </div>
+        </div>
+
+        <div class="count-bar" id="count-bar">डेटा लोड हो रहा है...</div>
+        <div id="stock-list"></div>
+    </div>
 
     <script>
         let allStocks = [];
-        let activeFilter = 'ALL';
 
         fetch('eod_data.json')
             .then(res => res.json())
             .then(data => { allStocks = data; applyFilters(); })
-            .catch(() => { document.getElementById('stock-list').innerHTML = "डेटा लोड नहीं हुआ। पहले Actions चलाएं।"; });
+            .catch(() => { document.getElementById('count-bar').innerText = "डेटा लोड नहीं हुआ। पहले Actions चलाएं।"; });
 
-        function setFilter(type, btn) {
-            activeFilter = type;
-            document.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
+        function setPreset(trend) {
+            document.getElementById('f-daily').value = trend;
+            document.getElementById('f-weekly').value = trend;
+            document.getElementById('f-monthly').value = trend;
             applyFilters();
         }
 
         function applyFilters() {
             const q = document.getElementById('search').value.toUpperCase();
+            const dVal = document.getElementById('f-daily').value;
+            const wVal = document.getElementById('f-weekly').value;
+            const mVal = document.getElementById('f-monthly').value;
+            const minMcap = parseFloat(document.getElementById('f-mcap').value) || 0;
+
             const filtered = allStocks.filter(s => {
                 if (!s.stock.includes(q)) return false;
-                if (activeFilter === 'ALL_BULL') return s.daily === 'Bullish' && s.weekly === 'Bullish' && s.monthly === 'Bullish';
-                if (activeFilter === 'ALL_BEAR') return s.daily === 'Bearish' && s.weekly === 'Bearish' && s.monthly === 'Bearish';
-                if (activeFilter === 'D_BULL') return s.daily === 'Bullish';
-                if (activeFilter === 'W_BULL') return s.weekly === 'Bullish';
-                if (activeFilter === 'M_BULL') return s.monthly === 'Bullish';
+                if (s.mcap_bn < minMcap) return false;
+                if (dVal !== 'ALL' && s.daily !== dVal) return false;
+                if (wVal !== 'ALL' && s.weekly !== wVal) return false;
+                if (mVal !== 'ALL' && s.monthly !== mVal) return false;
                 return true;
             });
-            displayStocks(filtered);
-        }
 
-        function displayStocks(stocks) {
+            document.getElementById('count-bar').innerText = `कुल ${filtered.length} स्टॉक्स मिले`;
             const list = document.getElementById('stock-list');
-            if (!stocks.length) {
-                list.innerHTML = "<p style='text-align:center;color:#64748b;'>इस फिल्टर में कोई स्टॉक नहीं मिला।</p>";
+            
+            if (!filtered.length) {
+                list.innerHTML = "<p style='text-align:center;color:#64748b;'>इस कस्टम फिल्टर में कोई स्टॉक नहीं मिला।</p>";
                 return;
             }
-            list.innerHTML = stocks.map(s => `
+
+            list.innerHTML = filtered.map(s => `
                 <div class="card">
                     <div class="top-row">
                         <div>
