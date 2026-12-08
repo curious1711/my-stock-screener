@@ -1,27 +1,32 @@
 import yfinance as yf
 import pandas as pd
 import json
-import requests
-import io
 
-# यह मिरर लिंक कभी ब्लॉक नहीं होता और सीधे NSE के प्रमुख स्टॉक्स देता है
-url = "https://githubusercontent.com"
-try:
-    res = requests.get(url, timeout=15)
-    df = pd.read_csv(io.StringIO(res.text))
-    symbols = [sym.strip() + ".NS" for sym in df['Symbol'].dropna().tolist()]
-except Exception:
-    symbols = ["RELIANCE.NS", "TCS.NS", "HDFCBANK.NS", "INFY.NS", "ICICIBANK.NS"]
+# सीधे प्रमुख NSE स्टॉक्स की लिस्ट (बिना किसी बाहरी लिंक पर निर्भर रहे)
+symbols = [
+    "RELIANCE.NS", "TCS.NS", "HDFCBANK.NS", "BHARTIARTL.NS", "ICICIBANK.NS", "INFY.NS", "SBIN.NS", "LICI.NS",
+    "HINDUNILVR.NS", "ITC.NS", "LT.NS", "BAJFINANCE.NS", "HCLTECH.NS", "MARUTI.NS", "SUNPHARMA.NS", "ADANIENT.NS",
+    "KOTAKBANK.NS", "TITAN.NS", "ONGC.NS", "TATAMOTORS.NS", "NTPC.NS", "AXISBANK.NS", "ADANIPORTS.NS", "DMART.NS",
+    "ULTRACEMCO.NS", "ASIANPAINT.NS", "COALINDIA.NS", "BAJAJFINSV.NS", "BAJAJ-AUTO.NS", "POWERGRID.NS", "WIPRO.NS",
+    "M&M.NS", "NESTLEIND.NS", "IOC.NS", "JIOFIN.NS", "HAL.NS", "DLF.NS", "IRFC.NS", "VBL.NS", "TATASTEEL.NS",
+    "SIEMENS.NS", "SBILIFE.NS", "GRASIM.NS", "PIDILITIND.NS", "BEL.NS", "HINDZINC.NS", "PFC.NS", "INDIGO.NS",
+    "TECHM.NS", "HDFCLIFE.NS", "RECLTD.NS", "ADANIPOWER.NS", "TRENT.NS", "GAIL.NS", "BANKBARODA.NS", "GODREJCP.NS",
+    "EICHERMOT.NS", "CIPLA.NS", "ABB.NS", "BPCL.NS", "TVSMOTOR.NS", "TATAPOWER.NS", "DIVISLAB.NS", "JSWSTEEL.NS",
+    "VEDL.NS", "PNB.NS", "AMBUJACEM.NS", "INDHOTEL.NS", "CHOLAFIN.NS", "ZOMATO.NS", "UNIONBANK.NS", "CANBK.NS",
+    "HAVELLS.NS", "DABUR.NS", "DRREDDY.NS", "SHREECEM.NS", "POLYCAB.NS", "MANKIND.NS", "BAJAJHLDNG.NS", "HEROMOTOCO.NS",
+    "CGPOWER.NS", "IDEA.NS", "TORNTPHARM.NS", "ICICIPRULI.NS", "APOLLOHOSP.NS", "ZYDUSLIFE.NS", "SUZLON.NS", "MOTHERSON.NS"
+]
 
 screener_results = []
-MIN_MARKET_CAP = 50_000_000_000  # 50 Bn INR से ऊपर के सभी स्टॉक्स
+MIN_MARKET_CAP = 50_000_000_000  # 50 Bn INR से ऊपर
 
 def calc_rsi(series, period=14):
     delta = series.diff()
     gain = (delta.where(delta > 0, 0)).rolling(window=period).mean()
     loss = (-delta.where(delta < 0, 0)).rolling(window=period).mean()
     rs = gain / loss
-    return round(100 - (100 / (1 + rs)).iloc[-1], 1)
+    val = (100 - (100 / (1 + rs))).iloc[-1]
+    return round(val, 1) if pd.notna(val) else 50.0
 
 for symbol in symbols:
     try:
@@ -35,25 +40,25 @@ for symbol in symbols:
             continue
 
         close = hist['Close']
-        current_close = round(close.iloc[-1], 2)
-        prev_close = close.iloc[-2]
+        current_close = round(float(close.iloc[-1]), 2)
+        prev_close = float(close.iloc[-2])
         change_pct = round(((current_close - prev_close) / prev_close) * 100, 2)
 
         # Multi-Timeframe Trends
-        daily_sig = "Bullish" if current_close > close.tail(20).mean() else "Bearish"
-        weekly_sig = "Bullish" if current_close > close.resample('W').last().tail(20).mean() else "Bearish"
-        monthly_sig = "Bullish" if current_close > close.resample('ME').last().tail(12).mean() else "Bearish"
+        daily_sig = "Bullish" if current_close > float(close.tail(20).mean()) else "Bearish"
+        weekly_sig = "Bullish" if current_close > float(close.resample('W').last().tail(20).mean()) else "Bearish"
+        monthly_sig = "Bullish" if current_close > float(close.resample('ME').last().tail(12).mean()) else "Bearish"
 
-        # Multiple Indicators: RSI, 50-DMA, 200-DMA, MACD
+        # Indicators: RSI, 50-DMA, 200-DMA, MACD
         rsi_val = calc_rsi(close, 14)
-        sma_50 = round(close.tail(50).mean(), 2)
-        sma_200 = round(close.tail(200).mean(), 2)
+        sma_50 = round(float(close.tail(50).mean()), 2)
+        sma_200 = round(float(close.tail(200).mean()), 2)
         
         ema12 = close.ewm(span=12, adjust=False).mean()
         ema26 = close.ewm(span=26, adjust=False).mean()
         macd_line = ema12 - ema26
         signal_line = macd_line.ewm(span=9, adjust=False).mean()
-        macd_sig = "Bullish" if macd_line.iloc[-1] > signal_line.iloc[-1] else "Bearish"
+        macd_sig = "Bullish" if float(macd_line.iloc[-1]) > float(signal_line.iloc[-1]) else "Bearish"
 
         screener_results.append({
             "stock": symbol.replace(".NS", ""),
