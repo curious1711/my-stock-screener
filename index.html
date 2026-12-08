@@ -209,6 +209,12 @@ if(hi>=0){const hx=pad+hi*w+w/2,hy=getY(a[4]);ctx.strokeStyle='#38bdf8';ctx.setL
 const cvEl=g('cv');
 function mv(x){if(!cs)return;const r=cvEl.getBoundingClientRect(),c=cs['c_'+ctf],w=(cvEl.width-68)/c.length,i=Math.floor(((x-r.left)*(cvEl.width/r.width)-48)/w);if(i>=0&&i<c.length)drw(i)}
 cvEl.addEventListener('mousemove',e=>mv(e.clientX));cvEl.addEventListener('touchmove',e=>{e.preventDefault();mv(e.touches[0].clientX)},{passive:false});
+function swTab(idx, btn){
+  document.querySelectorAll('.mtabs button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.layout > div').forEach((d,i)=>d.classList.toggle('hide-m', i!==idx));
+}
+if(window.innerWidth<=1050) swTab(1, document.querySelector('.mtabs button'));
 </script>
 </body>
 </html>
