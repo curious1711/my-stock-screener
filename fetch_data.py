@@ -4,47 +4,51 @@ import json
 import requests
 import io
 
-# 1. Nifty 500 की लिस्ट डाउनलोड करें
-url = "https://niftyindices.com"
-headers = {'User-Agent': 'Mozilla/5.0'}
-try:
-    response = requests.get(url, headers=headers, timeout=15)
-    df = pd.read_csv(io.StringIO(response.text))
-    symbols = [sym + ".NS" for sym in df['Symbol'].tolist()]
-except Exception:
-    # बैकअप लिस्ट अगर NSE सर्वर धीमा हो
-    symbols = ["RELIANCE.NS", "TCS.NS", "HDFCBANK.NS", "INFY.NS", "ICICIBANK.NS", "SBIN.NS", "BHARTIARTL.NS", "ITC.NS", "LT.NS", "AXISBANK.NS"]
+urls = [
+    "https://nseindia.com",
+    "https://niftyindices.com"
+]
+headers = {
+    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+    'Accept': 'text/csv,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
+}
+
+symbols = []
+for url in urls:
+    try:
+        res = requests.get(url, headers=headers, timeout=15)
+        if res.status_code == 200 and "Symbol" in res.text:
+            df = pd.read_csv(io.StringIO(res.text))
+            symbols = [sym.strip() + ".NS" for sym in df['Symbol'].dropna().tolist()]
+            break
+    except Exception:
+        continue
 
 screener_results = []
-MIN_MARKET_CAP = 99_000_000_000  # 99 Billion INR (₹9,900 Crore)
+MIN_MARKET_CAP = 50_000_000_000  # 50 Billion से ऊपर का डेटा सेव करेंगे ताकि आप ऐप में 99 या कोई भी कस्टम लिमिट डाल सकें
 
 for symbol in symbols:
     try:
         ticker = yf.Ticker(symbol)
-        # मार्केट कैप चेक करें
         mcap = ticker.fast_info.get('marketCap', 0)
         if not mcap or mcap < MIN_MARKET_CAP:
             continue
 
-        # 2 साल का डेटा निकालें ताकि Monthly और Weekly SMA बन सके
         hist = ticker.history(period="2y")
         if len(hist) < 250:
             continue
 
         current_close = round(hist['Close'].iloc[-1], 2)
 
-        # Daily Signal (20-Day SMA)
-        daily_sma = hist['Close'].tail(20).mean()
-        daily_sig = "Bullish" if current_close > daily_sma else "Bearish"
+        # Daily (20-Day SMA)
+        daily_sig = "Bullish" if current_close > hist['Close'].tail(20).mean() else "Bearish"
 
-        # Weekly Signal (20-Week SMA)
-        weekly_close = hist['Close'].resample('W').last()
-        weekly_sma = weekly_close.tail(20).mean()
+        # Weekly (20-Week SMA)
+        weekly_sma = hist['Close'].resample('W').last().tail(20).mean()
         weekly_sig = "Bullish" if current_close > weekly_sma else "Bearish"
 
-        # Monthly Signal (12-Month SMA)
-        monthly_close = hist['Close'].resample('ME').last()
-        monthly_sma = monthly_close.tail(12).mean()
+        # Monthly (12-Month SMA)
+        monthly_sma = hist['Close'].resample('ME').last().tail(12).mean()
         monthly_sig = "Bullish" if current_close > monthly_sma else "Bearish"
 
         screener_results.append({
