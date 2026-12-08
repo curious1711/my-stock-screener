@@ -2,43 +2,69 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pro Nifty Screener</title>
+<title>Pro Nifty Terminal</title>
 <style>
-body{font-family:Arial,sans-serif;background:#0f172a;color:#f8fafc;margin:0;padding:15px}
-.box{max-width:900px;margin:auto}
-h1{text-align:center;color:#38bdf8;margin:5px 0;font-size:22px}
-.sub{text-align:center;color:#94a3b8;font-size:12px;margin-bottom:15px}
-.panel{background:#1e293b;padding:14px;border-radius:12px;border:1px solid #334155;margin-bottom:15px}
-.srch{width:100%;padding:10px;margin-bottom:10px;border:1px solid #334155;border-radius:8px;background:#0f172a;color:#fff;box-sizing:border-box}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:10px}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#090d16;color:#f8fafc;margin:0;padding:15px}
+.layout{display:grid;grid-template-columns:260px 1fr 260px;gap:16px;max-width:1400px;margin:auto;align-items:start}
+@media(max-width:1050px){.layout{grid-template-columns:1fr}}
+.side-box{background:#111827;border:1px solid #1f2937;border-radius:12px;padding:14px;margin-bottom:14px;box-shadow:0 4px 12px rgba(0,0,0,0.3)}
+.side-title{font-size:13px;font-weight:bold;color:#38bdf8;margin-bottom:10px;display:flex;justify-content:space-between;border-bottom:1px solid #1f2937;padding-bottom:6px}
+.mini-row{display:flex;justify-content:space-between;align-items:center;padding:6px 4px;border-bottom:1px solid #1f2937;font-size:12px;cursor:pointer;border-radius:4px}
+.mini-row:hover{background:#1e293b}
+.bar-wrap{height:10px;background:#7f1d1d;border-radius:6px;overflow:hidden;display:flex;margin:8px 0}
+.bar-fill{background:#10b981;height:100%;transition:0.4s}
+h1{text-align:center;background:linear-gradient(90deg,#38bdf8,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin:2px 0;font-size:24px}
+.sub{text-align:center;color:#94a3b8;font-size:12px;margin-bottom:14px}
+.panel{background:#111827;padding:14px;border-radius:12px;border:1px solid #1f2937;margin-bottom:14px}
+.srch{width:100%;padding:10px;margin-bottom:10px;border:1px solid #334155;border-radius:8px;background:#090d16;color:#fff;box-sizing:border-box}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px;margin-bottom:10px}
 label{display:block;font-size:11px;color:#94a3b8;margin-bottom:3px}
-select,input{width:100%;padding:7px;border:1px solid #334155;border-radius:6px;background:#0f172a;color:#fff;box-sizing:border-box}
+select,input{width:100%;padding:7px;border:1px solid #334155;border-radius:6px;background:#090d16;color:#fff;box-sizing:border-box;font-size:12px}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
-.btn{flex:1;min-width:100px;padding:8px;border:none;border-radius:6px;font-weight:bold;cursor:pointer;color:#fff;background:#334155;font-size:12px}
+.btn{flex:1;min-width:95px;padding:8px;border:none;border-radius:6px;font-weight:bold;cursor:pointer;color:#fff;background:#1e293b;font-size:12px}
 .b-bull{background:#065f46;color:#6ee7b7}.b-bear{background:#7f1d1d;color:#fca5a5}
 .b-wl{background:#854d0e;color:#fde047}.b-wl.active{background:#eab308;color:#0f172a}
-.cnt{color:#38bdf8;font-weight:bold;margin-bottom:10px;font-size:14px}
-.card{background:#1e293b;padding:14px;margin-bottom:10px;border-radius:10px;border:1px solid #334155}
+.cnt{color:#38bdf8;font-weight:bold;margin-bottom:10px;font-size:13px}
+.card{background:#111827;padding:14px;margin-bottom:10px;border-radius:10px;border:1px solid #1f2937;transition:0.15s}
+.card:hover{border-color:#38bdf8}
 .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.star{background:none;border:none;font-size:20px;cursor:pointer;padding:0 6px 0 0;color:#64748b}
+.star{background:none;border:none;font-size:19px;cursor:pointer;padding:0 6px 0 0;color:#475569}
 .star.saved{color:#facc15}
 .bdgs{display:flex;gap:6px;margin-bottom:8px}
 .bdg{flex:1;text-align:center;padding:4px;border-radius:5px;font-size:11px;font-weight:bold}
-.bull{background:#064e3b;color:#34d399}.bear{background:#7f1d1d;color:#f87171}
-.ind{display:flex;justify-content:space-between;font-size:12px;color:#94a3b8;border-top:1px solid #334155;padding-top:8px;align-items:center;flex-wrap:wrap;gap:6px}
-.cbtn{background:#0284c7;color:#fff;border:none;padding:6px 12px;border-radius:5px;cursor:pointer;font-weight:bold}
+.bull{background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3)}
+.bear{background:rgba(239,68,68,0.15);color:#f87171;border:1px solid rgba(239,68,68,0.3)}
+.ind{display:flex;justify-content:space-between;font-size:12px;color:#94a3b8;border-top:1px solid #1f2937;padding-top:8px;align-items:center;flex-wrap:wrap;gap:6px}
+.cbtn{background:linear-gradient(90deg,#0284c7,#2563eb);color:#fff;border:none;padding:5px 12px;border-radius:5px;cursor:pointer;font-weight:bold}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:99;justify-content:center;align-items:center;padding:15px}
-.mbox{background:#1e293b;width:100%;max-width:850px;border-radius:12px;border:1px solid #334155;overflow:hidden}
-.mhead{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#0f172a;border-bottom:1px solid #334155;flex-wrap:wrap;gap:8px}
-.ohlc{background:#0b1120;padding:8px 16px;font-size:12px;color:#cbd5e1;border-bottom:1px solid #1e293b}
-.tf{background:#334155;color:#fff;border:none;padding:5px 12px;border-radius:5px;cursor:pointer;font-size:12px;font-weight:bold}
+.mbox{background:#111827;width:100%;max-width:850px;border-radius:12px;border:1px solid #334155;overflow:hidden}
+.mhead{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#090d16;border-bottom:1px solid #1f2937}
+.ohlc{background:#0b1120;padding:8px 16px;font-size:12px;color:#cbd5e1;border-bottom:1px solid #1f2937}
+.tf{background:#1e293b;color:#fff;border:none;padding:5px 12px;border-radius:5px;cursor:pointer;font-size:12px;font-weight:bold}
 .tf.active{background:#38bdf8;color:#0f172a}
 canvas{width:100%;height:340px;display:block;background:#0b1120;cursor:crosshair;touch-action:none}
 </style>
 </head>
 <body>
-<div class="box">
-<h1>⚡ Nifty Pro Stock Screener</h1>
+<div class="layout">
+<!-- LEFT SIDEBAR -->
+<div>
+<div class="side-box">
+<div class="side-title"><span>📊 मार्केट मूड (Daily)</span><span id="mood-pct">-</span></div>
+<div class="bar-wrap"><div class="bar-fill" id="mood-bar" style="width:50%"></div></div>
+<div style="display:flex;justify-content:space-between;font-size:11px;color:#94a3b8">
+<span id="bull-cnt" style="color:#34d399">Bull: 0</span><span id="bear-cnt" style="color:#f87171">Bear: 0</span>
+</div>
+</div>
+<div class="side-box">
+<div class="side-title"><span>🚀 टॉप 5 गेनर्स</span><span>% Chg</span></div>
+<div id="gainers"></div>
+</div>
+</div>
+
+<!-- CENTER SCREENER -->
+<div>
+<h1>⚡ Nifty Pro Terminal</h1>
 <div class="sub">Watchlist • Multi-Timeframe • Interactive Price Charts</div>
 <div class="panel">
 <input id="q" class="srch" placeholder="🔍 स्टॉक खोजें..." onkeyup="run()">
@@ -60,17 +86,45 @@ canvas{width:100%;height:340px;display:block;background:#0b1120;cursor:crosshair
 <div class="cnt" id="cnt">डेटा लोड हो रहा है...</div>
 <div id="list"></div>
 </div>
+
+<!-- RIGHT SIDEBAR -->
+<div>
+<div class="side-box">
+<div class="side-title"><span>⭐ मेरी Watchlist</span><span id="wlc2">0</span></div>
+<div id="wl-side"><span style="font-size:11px;color:#64748b">किसी स्टॉक पर ☆ दबाकर जोड़ें</span></div>
+</div>
+<div class="side-box">
+<div class="side-title"><span>🔻 टॉप 5 लूज़र्स</span><span>% Chg</span></div>
+<div id="losers"></div>
+</div>
+</div>
+</div>
+
 <div class="modal" id="mod"><div class="mbox">
 <div class="mhead"><strong id="mt" style="color:#38bdf8">Chart</strong><div><button class="tf active" id="bd" onclick="stf('d')">Daily</button> <button class="tf" id="bw" onclick="stf('w')">Weekly</button> <button class="tf" id="bm" onclick="stf('m')">Monthly</button> <button onclick="document.getElementById('mod').style.display='none'" style="background:#ef4444;color:#fff;border:none;padding:5px 12px;border-radius:5px;cursor:pointer;font-weight:bold;margin-left:6px">✖</button></div></div>
 <div class="ohlc" id="ohlc">चार्ट पर उंगली/माउस ले जाएं कीमत देखने के लिए</div>
 <canvas id="cv" width="820" height="340"></canvas>
 </div></div>
+
 <script>
 let S=[],cs=null,ctf='d',onlyWL=false,WL=JSON.parse(localStorage.getItem('my_wl')||'[]');
 const g=id=>document.getElementById(id);
-fetch('./eod_data.json?t='+Date.now()).then(r=>r.json()).then(d=>{S=d;g('wlc').innerText=WL.length;run()}).catch(e=>{g('cnt').innerText='❌ Error: '+e.message});
-function star(s){WL=WL.includes(s)?WL.filter(x=>x!==s):[...WL,s];localStorage.setItem('my_wl',JSON.stringify(WL));g('wlc').innerText=WL.length;run()}
-function pre(t){g('fd').value=g('fw').value=g('fm').value=t;run()}
+fetch('./eod_data.json?t='+Date.now()).then(r=>r.json()).then(d=>{S=d;buildSidebars();run()}).catch(e=>{g('cnt').innerText='❌ Error: '+e.message});
+function buildSidebars(){
+const b=S.filter(x=>x.daily==='Bullish').length, tot=S.length||1, pct=Math.round((b/tot)*100);
+g('mood-pct').innerText=pct+'% Bull';g('mood-bar').style.width=pct+'%';g('bull-cnt').innerText='Bull: '+b;g('bear-cnt').innerText='Bear: '+(S.length-b);
+const sorted=[...S].sort((a,b)=>b.change_pct-a.change_pct);
+g('gainers').innerHTML=sorted.slice(0,5).map(x=>'<div class="mini-row" onclick="och(\''+x.stock+'\')"><b>'+x.stock+'</b><span style="color:#4ade80">+'+x.change_pct+'%</span></div>').join('');
+g('losers').innerHTML=sorted.slice(-5).reverse().map(x=>'<div class="mini-row" onclick="och(\''+x.stock+'\')"><b>'+x.stock+'</b><span style="color:#f87171">'+x.change_pct+'%</span></div>').join('');
+updateWLUI();
+}
+function updateWLUI(){
+g('wlc').innerText=WL.length;g('wlc2').innerText=WL.length;
+const wlStocks=S.filter(x=>WL.includes(x.stock));
+g('wl-side').innerHTML=wlStocks.length?wlStocks.map(x=>'<div class="mini-row" onclick="och(\''+x.stock+'\')"><div><b>'+x.stock+'</b> <span style="color:#94a3b8">₹'+x.close_price+'</span></div><span style="color:'+(x.change_pct>=0?'#4ade80':'#f87171')+'">'+x.change_pct+'%</span></div>').join(''):'<span style="font-size:11px;color:#64748b">किसी स्टॉक पर ☆ दबाकर जोड़ें</span>';
+}
+function star(s){WL=WL.includes(s)?WL.filter(x=>x!==s):[...WL,s];localStorage.setItem('my_wl',JSON.stringify(WL));updateWLUI();run()}
+function pre(t){g('fd').value=t;g('fw').value=t;g('fm').value=t;run()}
 function rst(){g('q').value='';onlyWL=false;g('wlb').classList.remove('active');pre('ALL');g('fmc').value=g('frs').value='ALL';g('fcap').value='99';run()}
 function run(){
 const q=g('q').value.toUpperCase(),d=g('fd').value,w=g('fw').value,m=g('fm').value,mc=g('fmc').value,rs=g('frs').value,cap=parseFloat(g('fcap').value)||0;
@@ -93,8 +147,8 @@ if(hi>=0){const hx=pad+hi*w+w/2,hy=getY(a[4]);ctx.strokeStyle='#38bdf8';ctx.setL
 }
 const cvEl=g('cv');
 function mv(x){if(!cs)return;const r=cvEl.getBoundingClientRect(),c=cs['c_'+ctf],w=(cvEl.width-65)/c.length,i=Math.floor(((x-r.left)*(cvEl.width/r.width)-45)/w);if(i>=0&&i<c.length)drw(i)}
-cvEl.addEventListener('mousemove',e=>mv(e.clientX));
-cvEl.addEventListener('touchmove',e=>{e.preventDefault();mv(e.touches[0].clientX)},{passive:false});
+cvEl.addEventListener('mousemove',e=>mv(e.clientX));cvEl.addEventListener('touchmove',e=>{e.preventDefault();mv(e.touches[0].clientX)},{passive:false});
 </script>
 </body>
 </html>
+<!-- END -->
