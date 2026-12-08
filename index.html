@@ -9,6 +9,10 @@
 body{font-family:'Segoe UI',Arial,sans-serif;background:#090d16;color:#f8fafc;margin:0;padding:15px}
 .layout{display:grid;grid-template-columns:250px 1fr 250px;gap:16px;max-width:1400px;margin:auto;align-items:start}
 @media(max-width:1050px){.layout{grid-template-columns:1fr}}
+.mtabs{display:none;gap:6px;margin-bottom:12px}
+.mtabs button{flex:1;padding:8px;background:#1e293b;color:#fff;border:1px solid #334155;border-radius:6px;font-weight:bold;font-size:12px;cursor:pointer}
+.mtabs button.active{background:#38bdf8;color:#090d16}
+@media(max-width:1050px){.mtabs{display:flex}.hide-m{display:none}}
 .side-box{background:#111827;border:1px solid #1f2937;border-radius:12px;padding:14px;margin-bottom:14px}
 .side-title{font-size:13px;font-weight:bold;color:#38bdf8;margin-bottom:10px;display:flex;justify-content:space-between;border-bottom:1px solid #1f2937;padding-bottom:6px}
 .mini-row{display:flex;justify-content:space-between;align-items:center;padding:6px 4px;border-bottom:1px solid #1f2937;font-size:12px;cursor:pointer;border-radius:4px}
@@ -28,7 +32,7 @@ select,input{width:100%;padding:7px;border:1px solid #334155;border-radius:6px;b
 .b-wl{background:#854d0e;color:#fde047}.b-wl.active{background:#eab308;color:#0f172a}
 .b-csv{background:#1d4ed8;color:#bfdbfe}
 .cnt{color:#38bdf8;font-weight:bold;margin-bottom:10px;font-size:13px;display:flex;justify-content:space-between;align-items:center}
-.card{background:#111827;padding:14px;margin-bottom:10px;border-radius:10px;border:1px solid #1f2937}
+.card{background:#111827;padding:9px 12px;margin-bottom:7px;border-radius:8px;border:1px solid #1f2937;cursor:pointer}
 .card:hover{border-color:#38bdf8}
 .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .star{background:none;border:none;font-size:19px;cursor:pointer;padding:0 6px 0 0;color:#475569}.star.saved{color:#facc15}
