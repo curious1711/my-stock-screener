@@ -226,7 +226,15 @@ ctx.strokeStyle=b?'#22c55e':'#ef4444';ctx.fillStyle=b?'#22c55e':'#ef4444';
 ctx.beginPath();ctx.moveTo(x,h);ctx.lineTo(x,l);ctx.stroke();
 ctx.fillRect(x-w*0.3,Math.min(o,cl),w*0.6,Math.max(Math.abs(cl-o),2));
 if(d[5]){const vh=((d[5]/maxV)*45);ctx.fillStyle=b?'rgba(34,197,94,0.35)':'rgba(239,68,68,0.35)';ctx.fillRect(x-w*0.3,cv.height-22-vh,w*0.6,vh)}
-if(i%step===0)ctx.fillText(d[0],x-15,cv.height-6);
+if(i === c.length - 1){
+  ctx.fillStyle='#38bdf8';
+  ctx.font='bold 11px Arial';
+  ctx.fillText(d[0], Math.min(x-20, cv.width-55), cv.height-6);
+  ctx.font='11px Arial';
+  ctx.fillStyle='#94a3b8';
+} else if(i%step===0 && (c.length - 1 - i) > Math.floor(step*0.6)){
+  ctx.fillText(d[0], x-15, cv.height-6);
+}
 });
 
 const closes=c.map(x=>x[4]), p1=parseInt(g('ema1').value), p2=parseInt(g('ema2').value);
