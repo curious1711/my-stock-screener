@@ -28,7 +28,8 @@ h1{text-align:center;background:linear-gradient(90deg,#38bdf8,#818cf8);-webkit-b
 .sub{text-align:center;color:#94a3b8;font-size:12px;margin-bottom:14px}
 .panel{background:#111827;padding:14px;border-radius:12px;border:1px solid #1f2937;margin-bottom:14px}
 .srch{width:100%;padding:10px;margin-bottom:10px;border:1px solid #334155;border-radius:8px;background:#090d16;color:#fff;box-sizing:border-box}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+@media(max-width:650px){.grid{grid-template-columns:repeat(2,1fr)}}
 label{display:block;font-size:11px;color:#94a3b8;margin-bottom:3px}
 select,input{width:100%;padding:7px;border:1px solid #334155;border-radius:6px;background:#090d16;color:#fff;box-sizing:border-box;font-size:12px}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
@@ -95,6 +96,7 @@ canvas{width:100%;height:380px;display:block;background:#0b1120;cursor:crosshair
 <button class="btn b-bull" onclick="pre('Bullish')">🟢 तीनों Bullish</button>
 <button class="btn b-bear" onclick="pre('Bearish')">🔴 तीनों Bearish</button>
 <button class="btn b-csv" onclick="dlCSV()">📥 Excel/CSV</button>
+<button class="btn" id="volb" onclick="onlyVol=!onlyVol;this.classList.toggle('b-bull',onlyVol);run()">🔥 High Volume</button>
 <button class="btn" onclick="rst()">🔄 रीसेट</button>
 </div>
 </div>
@@ -144,7 +146,7 @@ canvas{width:100%;height:380px;display:block;background:#0b1120;cursor:crosshair
 </div></div>
 
 <script>
-let S=[],curList=[],cs=null,ctf='d',onlyWL=false,WL=JSON.parse(localStorage.getItem('my_wl')||'[]');
+let S=[],curList=[],cs=null,ctf='d',onlyWL=false,onlyVol=false,WL=JSON.parse(localStorage.getItem('my_wl')||'[]');
 const g=id=>document.getElementById(id);
 fetch('./eod_data.json?t='+Date.now()).then(r=>r.json()).then(d=>{S=d;init();run()}).catch(e=>{g('cnt').innerText='❌ Error: '+e.message});
 
@@ -165,19 +167,23 @@ g('wl-side').innerHTML=wlStocks.length?wlStocks.map(x=>'<div class="mini-row" on
 }
 function star(s){WL=WL.includes(s)?WL.filter(x=>x!==s):[...WL,s];localStorage.setItem('my_wl',JSON.stringify(WL));updateWLUI();run()}
 function pre(t){g('fd').value=t;g('fw').value=t;g('fm').value=t;run()}
-function rst(){g('q').value='';g('fsec').value='ALL';onlyWL=false;g('wlb').classList.remove('active');pre('ALL');g('fmc').value=g('frs').value='ALL';g('fcap').value='99';run()}
+function rst(){g('q').value='';g('fsec').value='ALL';onlyWL=false;onlyVol=false;g('volb').classList.remove('b-bull');g('wlb').classList.remove('active');pre('ALL');g('fmc').value=g('frs').value='ALL';g('fcap').value='99';run()}
 
 function run(){
 const q=g('q').value.toUpperCase(),sec=g('fsec').value,d=g('fd').value,w=g('fw').value,m=g('fm').value,mc=g('fmc').value,rs=g('frs').value,cap=parseFloat(g('fcap').value)||0;
 curList=S.filter(s=>(!onlyWL||WL.includes(s.stock))&&(sec==='ALL'||s.sector===sec)&&s.stock.includes(q)&&(onlyWL||(s.mcap_bn||0)>=cap)&&(d==='ALL'||s.daily===d)&&(w==='ALL'||s.weekly===w)&&(m==='ALL'||s.monthly===m)&&(mc==='ALL'||s.macd===mc)&&(rs!=='GT60'||s.rsi>60)&&(rs!=='LT40'||s.rsi<40)&& checkEMACross(s, parseInt(g('fema_p').value)||9, g('fema_t').value)
-&& (g('fsr').value==='ALL' || (g('fsr').value==='SUP' && s.close_price>=getSR(s).sup && s.close_price<=getSR(s).sup*1.025) || (g('fsr').value==='RES' && s.close_price<=getSR(s).res && s.close_price>=getSR(s).res*0.975))
+&& (g('fsr').value==='ALL' || (g('fsr').value==='SUP' && s.close_price>=getSR(s).sup && s.close_price<=getSR(s).sup*1.025) || (g('fsr').value==='RES' && s.close_price<=getSR(s).res && s.close_price>=getSR(s).res*0.975))&& (!onlyVol || isHighVol(s))
 );
 const srt=g('fsort').value;
 const gp=x=>Number(x.price||x.close||x.ltp||x.cmp||(x.c_d&&x.c_d.length?x.c_d[x.c_d.length-1][4]:0)||0);curList.sort((a,b)=>srt==='ph'?gp(b)-gp(a):srt==='pl'?gp(a)-gp(b):srt==='ch'?b.change_pct-a.change_pct:srt==='cl'?a.change_pct-b.change_pct:srt==='rh'?b.rsi-a.rsi:(b.mcap_bn||b.mcap||0)-(a.mcap_bn||a.mcap||0));
 
 
 g('cnt').innerText='📊 कुल '+curList.length+' स्टॉक्स मिले';
-g('list').innerHTML=curList.map(s=>'<div class="card" onclick="och(\''+s.stock+'\')"><div class="row"><div><button class="star '+(WL.includes(s.stock)?'saved':'')+'" onclick="event.stopPropagation();star(\''+s.stock+'\')">'+(WL.includes(s.stock)?'★':'☆')+'</button><strong style="font-size:17px">'+s.stock+'</strong><span class="sec-tag">'+(s.sector||'NSE')+'</span></div><div style="text-align:right"><strong>₹'+s.close_price+'</strong> <span style="color:'+(s.change_pct>=0?'#4ade80':'#f87171')+';font-size:12px">('+s.change_pct+'%)</span></div></div><div class="bdgs"><div class="bdg '+(s.daily==='Bullish'?'bull':'bear')+'">D: '+s.daily+'</div><div class="bdg '+(s.weekly==='Bullish'?'bull':'bear')+'">W: '+s.weekly+'</div><div class="bdg '+(s.monthly==='Bullish'?'bull':'bear')+'">M: '+s.monthly+'</div></div><div class="ind"><span>RSI: <b style="color:#fff">'+s.rsi+'</b></span><span>MACD: <b style="color:'+(s.macd==='Bullish'?'#34d399':'#f87171')+'">'+s.macd+'</b></span><span>50D: <b style="color:#fff">₹'+s.sma_50+'</b></span><span>200D: <b style="color:#fff">₹'+s.sma_200+'</b></span><button class="cbtn" onclick="och(\''+s.stock+'\')">🕯️ Chart</button></div></div>').join('');
+g('list').innerHTML=curList.map(s=>{
+  const sr = getSR(s);
+  const hv = isHighVol(s) ? '<span style="background:#7c2d12;color:#fdba74;font-size:10px;padding:2px 5px;border-radius:4px;margin-left:5px">🔥 Vol</span>' : '';
+  return '<div class="card" onclick="och(\''+s.stock+'\')"><div class="row"><div><button class="star '+(WL.includes(s.stock)?'saved':'')+'" onclick="event.stopPropagation();star(\''+s.stock+'\')">'+(WL.includes(s.stock)?'★':'☆')+'</button><strong style="font-size:17px">'+s.stock+'</strong><span class="sec-tag">'+(s.sector||'NSE')+'</span>'+hv+'</div><div style="text-align:right"><strong>₹'+s.close_price+'</strong> <span style="color:'+(s.change_pct>=0?'#4ade80':'#f87171')+';font-size:12px">('+s.change_pct+'%)</span></div></div><div class="bdgs"><div class="bdg '+(s.daily==='Bullish'?'bull':'bear')+'">D: '+s.daily+'</div><div class="bdg '+(s.weekly==='Bullish'?'bull':'bear')+'">W: '+s.weekly+'</div><div class="bdg '+(s.monthly==='Bullish'?'bull':'bear')+'">M: '+s.monthly+'</div></div><div class="ind"><span>RSI: <b style="color:#fff">'+s.rsi+'</b></span><span>MACD: <b style="color:'+(s.macd==='Bullish'?'#34d399':'#f87171')+'">'+s.macd+'</b></span><span>Sup: <b style="color:#34d399">₹'+sr.sup.toFixed(0)+'</b></span><span>Res: <b style="color:#f87171">₹'+sr.res.toFixed(0)+'</b></span><span>50D: <b style="color:#fff">₹'+s.sma_50+'</b></span><button class="cbtn" onclick="och(\''+s.stock+'\')">🕯️ Chart</button></div></div>';
+}).join('');
 }
 
 function dlCSV(){
