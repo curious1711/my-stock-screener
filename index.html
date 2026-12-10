@@ -71,7 +71,8 @@ canvas{width:100%;height:380px;display:block;background:#0b1120;cursor:crosshair
 <div class="bar-wrap"><div class="bar-fill" id="mood-bar" style="width:50%"></div></div>
 <div style="display:flex;justify-content:space-between;font-size:11px;color:#94a3b8"><span id="bull-cnt" style="color:#34d399">Bull: 0</span><span id="bear-cnt" style="color:#f87171">Bear: 0</span></div>
 </div>
-<div class="side-box"><div class="side-title"><span>🚀 टॉप 5 गेनर्स</span><span>% Chg</span></div><div id="gainers"></div></div>
+<div class="side-box"><div class="side-title"><span>🚀 टॉप 10 गेनर्स</span><span>% Chg</span></div><div id="gainers"></div></div>
+<div class="side-box"><div class="side-title"><span>🔻 टॉप 10 लूज़र्स</span><span>% Chg</span></div><div id="losers"></div></div>
 </div>
 
 <div>
@@ -123,7 +124,6 @@ canvas{width:100%;height:380px;display:block;background:#0b1120;cursor:crosshair
 
 <div>
 <div class="side-box"><div class="side-title"><span>⭐ मेरी Watchlist</span><span id="wlc2">0</span></div><div id="wl-side"><span style="font-size:11px;color:#64748b">किसी स्टॉक पर ☆ दबाकर जोड़ें</span></div></div>
-<div class="side-box"><div class="side-title"><span>🔻 टॉप 5 लूज़र्स</span><span>% Chg</span></div><div id="losers"></div></div>
 </div>
 </div>
 
@@ -154,8 +154,8 @@ g('fsec').innerHTML='<option value="ALL">सभी सेक्टर</option>'+
 const b=S.filter(x=>x.daily==='Bullish').length, pct=Math.round((b/(S.length||1))*100);
 g('mood-pct').innerText=pct+'% Bull';g('mood-bar').style.width=pct+'%';g('bull-cnt').innerText='Bull: '+b;g('bear-cnt').innerText='Bear: '+(S.length-b);
 const sorted=[...S].sort((a,b)=>b.change_pct-a.change_pct);
-g('gainers').innerHTML=sorted.slice(0,5).map(x=>'<div class="mini-row" onclick="och(\''+x.stock+'\')"><b>'+x.stock+'</b><span style="color:#4ade80">+'+x.change_pct+'%</span></div>').join('');
-g('losers').innerHTML=sorted.slice(-5).reverse().map(x=>'<div class="mini-row" onclick="och(\''+x.stock+'\')"><b>'+x.stock+'</b><span style="color:#f87171">'+x.change_pct+'%</span></div>').join('');
+g('gainers').innerHTML=sorted.slice(0,10).map(x=>'<div class="mini-row" onclick="och(\''+x.stock+'\')"><b>'+x.stock+'</b><span style="color:#4ade80">+'+x.change_pct+'%</span></div>').join('');
+g('losers').innerHTML=sorted.slice(-10).reverse().map(x=>'<div class="mini-row" onclick="och(\''+x.stock+'\')"><b>'+x.stock+'</b><span style="color:#f87171">'+x.change_pct+'%</span></div>').join('');
 updateWLUI();
 }
 function updateWLUI(){
