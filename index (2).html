@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pro Nifty Terminal</title>
+<meta name="description" content="Indian Nifty Stock Screener with Daily, Weekly & Monthly Trend, RSI, MACD, Custom EMA Charts and Watchlist.">
+<meta property="og:title" content="⚡ Pro Nifty Terminal - Indian Stock Screener">
+<meta property="og:description" content="Multi-Timeframe Bullish/Bearish Screener, Custom EMA Charts, Top Gainers/Losers & Watchlist.">
+<meta property="og:url" content="https://niftyterminal-in.github.io/my-stock-screener/">
+<meta property="og:type" content="website">  
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="https://flaticon.com">
+<style>
+body{font-family:'Segoe UI',Arial,sans-serif;background:#090d16;color:#f8fafc;margin:0;padding:15px}
+.layout{display:grid;grid-template-columns:250px 1fr 250px;gap:16px;max-width:1400px;margin:auto;align-items:start}
+@media(max-width:1050px){.layout{grid-template-columns:1fr}}
+.mtabs{display:none;gap:6px;margin-bottom:12px}
+.mtabs button{flex:1;padding:8px;background:#1e293b;color:#fff;border:1px solid #334155;border-radius:6px;font-weight:bold;font-size:12px;cursor:pointer}
+.mtabs button.active{background:#38bdf8;color:#090d16}
+@media(max-width:1050px){.mtabs{display:flex}.hide-m{display:none}}
+.side-box{background:#111827;border:1px solid #1f2937;border-radius:12px;padding:14px;margin-bottom:14px}
+.side-title{font-size:13px;font-weight:bold;color:#38bdf8;margin-bottom:10px;display:flex;justify-content:space-between;border-bottom:1px solid #1f2937;padding-bottom:6px}
+.mini-row{display:flex;justify-content:space-between;align-items:center;padding:6px 4px;border-bottom:1px solid #1f2937;font-size:12px;cursor:pointer;border-radius:4px}
+.mini-row:hover{background:#1e293b}
+.bar-wrap{height:10px;background:#7f1d1d;border-radius:6px;overflow:hidden;display:flex;margin:8px 0}
+.bar-fill{background:#10b981;height:100%}
+h1{text-align:center;background:linear-gradient(90deg,#38bdf8,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin:2px 0;font-size:24px}
+.sub{text-align:center;color:#94a3b8;font-size:12px;margin-bottom:14px}
+.panel{background:#111827;padding:14px;border-radius:12px;border:1px solid #1f2937;margin-bottom:14px}
+.srch{width:100%;padding:10px;margin-bottom:10px;border:1px solid #334155;border-radius:8px;background:#090d16;color:#fff;box-sizing:border-box}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+@media(max-width:650px){.grid{grid-template-columns:repeat(2,1fr)}}
+label{display:block;font-size:11px;color:#94a3b8;margin-bottom:3px}
+select,input{width:100%;padding:7px;border:1px solid #334155;border-radius:6px;background:#090d16;color:#fff;box-sizing:border-box;font-size:12px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{flex:1;min-width:90px;padding:8px;border:none;border-radius:6px;font-weight:bold;cursor:pointer;color:#fff;background:#1e293b;font-size:12px}
+.b-bull{background:#065f46;color:#6ee7b7}.b-bear{background:#7f1d1d;color:#fca5a5}
+.b-wl{background:#854d0e;color:#fde047}.b-wl.active{background:#eab308;color:#0f172a}
+.b-csv{background:#1d4ed8;color:#bfdbfe}
+.cnt{color:#38bdf8;font-weight:bold;margin-bottom:10px;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.card{background:#111827;padding:9px 12px;margin-bottom:7px;border-radius:8px;border:1px solid #1f2937;cursor:pointer}
+.card:hover{border-color:#38bdf8}
+.row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.star{background:none;border:none;font-size:19px;cursor:pointer;padding:0 6px 0 0;color:#475569}.star.saved{color:#facc15}
+.sec-tag{background:#1e293b;color:#94a3b8;font-size:10px;padding:2px 6px;border-radius:4px;margin-left:6px}
+.bdgs{display:flex;gap:6px;margin-bottom:8px}
+.bdg{flex:1;text-align:center;padding:4px;border-radius:5px;font-size:11px;font-weight:bold}
+.bull{background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3)}
+.bear{background:rgba(239,68,68,0.15);color:#f87171;border:1px solid rgba(239,68,68,0.3)}
+.ind{display:flex;justify-content:space-between;font-size:12px;color:#94a3b8;border-top:1px solid #1f2937;padding-top:8px;align-items:center;flex-wrap:wrap;gap:6px}
+.cbtn{background:linear-gradient(90deg,#0284c7,#2563eb);color:#fff;border:none;padding:5px 12px;border-radius:5px;cursor:pointer;font-weight:bold}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:99;justify-content:center;align-items:center;padding:15px}
+.mbox{background:#111827;width:100%;max-width:880px;border-radius:12px;border:1px solid #334155;overflow:hidden}
+.mhead{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#090d16;border-bottom:1px solid #1f2937;flex-wrap:wrap;gap:8px}
+.ohlc{background:#0b1120;padding:8px 16px;font-size:12px;color:#cbd5e1;border-bottom:1px solid #1f2937;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.tf{background:#1e293b;color:#fff;border:none;padding:5px 10px;border-radius:5px;cursor:pointer;font-size:12px;font-weight:bold}
+.tf.active{background:#38bdf8;color:#0f172a}
+.ema-in{width:45px!important;padding:4px!important;text-align:center;font-weight:bold;color:#facc15!important;border-color:#facc15!important}
+canvas{width:100%;height:380px;display:block;background:#0b1120;cursor:crosshair;touch-action:none}
+</style>
+</head>
+<body>
+<div class="mtabs">
+  <button class="active" onclick="swTab(1,this)">📊 Screener</button>
+  <button onclick="swTab(0,this)">🔥 Mood/Gainers</button>
+  <button onclick="swTab(2,this)">⭐ Watchlist</button>
+</div>
+<div class="layout">
+<div>
+<div class="side-box">
+  <div class="side-title"><span>📈 इंडेक्स पल्स (Nifty / BankNifty)</span></div>
+  <div id="idx-box" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center">
+   <div onclick="och('NIFTY')" style="background:#090d16;padding:8px;border-radius:8px;border:1px solid #1e293b;cursor:pointer">
+      <div style="font-size:11px;color:#94a3b8">NIFTY 50</div>
+      <div id="n50-v" style="font-weight:bold;font-size:14px;margin:2px 0">-</div>
+      <div id="n50-c" style="font-size:11px">-</div>
+    </div>
+    <div onclick="och('BANKNIFTY')" style="background:#090d16;padding:8px;border-radius:8px;border:1px solid #1e293b;cursor:pointer">
+      <div style="font-size:11px;color:#94a3b8">BANK NIFTY</div>
+      <div id="bn-v" style="font-weight:bold;font-size:14px;margin:2px 0">-</div>
+      <div id="bn-c" style="font-size:11px">-</div>
+    </div>
+  </div>
+</div>
+
+<div class="side-box">
+<div class="side-title"><span>📊 मार्केट मूड (Daily)</span><span id="mood-pct">-</span></div>
+<div class="bar-wrap"><div class="bar-fill" id="mood-bar" style="width:50%"></div></div>
+<div style="display:flex;justify-content:space-between;font-size:11px;color:#94a3b8"><span id="bull-cnt" style="color:#34d399">Bull: 0</span><span id="bear-cnt" style="color:#f87171">Bear: 0</span></div>
+</div>
+<div class="side-box"><div class="side-title"><span>🚀 टॉप 10 गेनर्स</span><span>% Chg</span></div><div id="gainers"></div></div>
+<div class="side-box"><div class="side-title"><span>🔻 टॉप 10 लूज़र्स</span><span>% Chg</span></div><div id="losers"></div></div>
+</div>
+
+<div>
+<h1>⚡ Nifty Pro Terminal</h1>
+<div class="sub">Custom EMA • Volume Charts • Sector Filter • CSV Export <span id="data-date-badge" style="color:#38bdf8;font-weight:bold"></span></div>
+<div id="stale-banner" style="display:none;background:#451a03;border:1px solid #f59e0b;color:#fde68a;padding:8px 12px;border-radius:8px;font-size:12px;margin-bottom:12px;text-align:center"></div>
+<div class="panel">
+<input id="q" class="srch" placeholder="🔍 स्टॉक खोजें..." onkeyup="run()">
+<div class="grid">
+<div><label>सेक्टर (Sector)</label><select id="fsec" onchange="run()"><option value="ALL">सभी सेक्टर</option></select></div>
+<div><label>Daily</label><select id="fd" onchange="run()"><option value="ALL">सभी</option><option value="Bullish">🟢 Bullish</option><option value="Bearish">🔴 Bearish</option></select></div>
+<div><label>Weekly</label><select id="fw" onchange="run()"><option value="ALL">सभी</option><option value="Bullish">🟢 Bullish</option><option value="Bearish">🔴 Bearish</option></select></div>
+<div><label>Monthly</label><select id="fm" onchange="run()"><option value="ALL">सभी</option><option value="Bullish">🟢 Bullish</option><option value="Bearish">🔴 Bearish</option></select></div>
+<div><label>Support / Resistance</label><select id="fsr" onchange="run()"><option value="ALL">सभी लेवल्स</option><option value="SUP">🟢 Support के ऊपर क्लोज़</option><option value="RES">🔴 Resistance के नीचे क्लोज़</option></select></div>
+<div><label>MACD</label><select id="fmc" onchange="run()"><option value="ALL">सभी</option><option value="Bullish">🟢 Bullish</option><option value="Bearish">🔴 Bearish</option></select></div>
+<div><label>RSI (14)</label><select id="frs" onchange="run()"><option value="ALL">सभी</option><option value="GT60">🔥 RSI > 60</option><option value="LT40">❄️ RSI < 40</option></select></div>
+<div><label>Min MCap (Bn)</label><input type="number" id="fcap" value="99" onkeyup="run()" onchange="run()"></div>
+</div>
+<div class="btns">
+<button class="btn b-wl" id="wlb" onclick="onlyWL=!onlyWL;this.classList.toggle('active',onlyWL);run()">⭐ Watchlist (<span id="wlc">0</span>)</button>
+<button class="btn b-bull" onclick="pre('Bullish')">🟢 तीनों Bullish</button>
+<button class="btn b-bear" onclick="pre('Bearish')">🔴 तीनों Bearish</button>
+<button class="btn b-csv" onclick="dlCSV()">📥 Excel/CSV</button>
+<button class="btn" id="volb" onclick="onlyVol=!onlyVol;this.classList.toggle('b-bull',onlyVol);run()">🔥 High Volume</button>
+<button class="btn" onclick="rst()">🔄 रीसेट</button>
+</div>
+</div>
+<div class="cnt">
+  <span id="cnt">डेटा लोड हो रहा है...</span>
+  <div style="display:flex;align-items:center;gap:5px;background:#111827;padding:3px 7px;border-radius:6px;border:1px solid #334155">
+  <span style="font-size:11px;color:#facc15;font-weight:bold">EMA:</span>
+  <input type="number" id="fema_p" value="9" onchange="run()" onkeyup="run()" style="width:45px;padding:3px;text-align:center;color:#facc15;border-color:#facc15;font-weight:bold">
+  <select id="fema_t" onchange="run()" style="width:auto;padding:3px 6px;border:none;background:#1e293b">
+    <option value="ALL">EMA Cross: सभी</option>
+    <option value="UP">🟢 Cross Above (ऊपर क्लोज़)</option>
+    <option value="DOWN">🔴 Cross Below (नीचे क्लोज़)</option>
+  </select>
+</div>
+
+  <select id="fsort" onchange="run()" style="width:auto;padding:4px 8px">
+    <option value="mcap">Sort: Market Cap</option>
+    <option value="ph">Price: High → Low</option>
+    <option value="pl">Price: Low → High</option>
+    <option value="ch">Top Gainers (%)</option>
+    <option value="cl">Top Losers (%)</option>
+    <option value="rh">RSI: High → Low</option>
+  </select>
+</div>
+<div id="list"></div>
+</div>
+
+<div>
+<div class="side-box"><div class="side-title"><span>⭐ Watchlist (<span id="wlc2">0</span>)</span><span style="display:flex;gap:4px"><button onclick="copyWL()" style="background:#1e293b;color:#38bdf8;border:1px solid #334155;border-radius:4px;padding:2px 6px;font-size:10px;cursor:pointer;white-space:nowrap">📤 Copy</button><button onclick="pasteWL()" style="background:#1e293b;color:#4ade80;border:1px solid #334155;border-radius:4px;padding:2px 6px;font-size:10px;cursor:pointer;white-space:nowrap">📥 Paste</button></span></div><div id="wl-side"><span style="font-size:11px;color:#64748b">किसी स्टॉक पर ☆ दबाकर जोड़ें</span></div></div>
+</div>
+</div>
+
+<div class="modal" id="mod"><div class="mbox">
+<div class="mhead">
+<strong id="mt" style="color:#38bdf8">Chart</strong>
+<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+<span style="font-size:11px;color:#facc15">EMA 1:</span><input type="number" id="ema1" class="ema-in" value="20" onchange="drw(-1)">
+<span style="font-size:11px;color:#c084fc">EMA 2:</span><input type="number" id="ema2" class="ema-in" style="color:#c084fc!important;border-color:#c084fc!important" value="50" onchange="drw(-1)">
+<button class="tf active" id="bd" onclick="stf('d')">Daily</button>
+<button class="tf" id="bw" onclick="stf('w')">Weekly</button>
+<button class="tf" id="bm" onclick="stf('m')">Monthly</button>
+<button onclick="document.getElementById('mod').style.display='none'" style="background:#ef4444;color:#fff;border:none;padding:5px 10px;border-radius:5px;cursor:pointer;font-weight:bold">✖</button>
+</div>
+</div>
+<div class="ohlc"><span id="ohlc">चार्ट पर उंगली/माउस ले जाएं कीमत देखने के लिए</span><span id="ema-leg" style="font-weight:bold"></span></div>
+<canvas id="cv" width="850" height="380"></canvas>
+</div></div>
+
+<script>
+let S=[],curList=[],cs=null,ctf='d',onlyWL=false,onlyVol=false,WL=JSON.parse(localStorage.getItem('my_wl')||'[]');
+const g=id=>document.getElementById(id);
+const IDX_SYMBOLS = ['NIFTY','NIFTY 50','^NSEI','BANKNIFTY','NIFTY BANK','^NSEBANK'];
+const isIdx = x => (x.sector||'').toLowerCase()==='index' || IDX_SYMBOLS.includes((x.stock||'').toUpperCase());
+
+Promise.all([
+  fetch('./eod_data.json?t='+Date.now(), {cache:'no-store'}).then(r=>r.json()),
+  fetch('./eod_summary.json?t='+Date.now(), {cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)
+]).then(([d, sum])=>{
+  S = Array.isArray(d) ? d : [];
+  init(sum);
+  run();
+}).catch(e=>{g('cnt').innerText='❌ Error: '+e.message});
+
+function init(sum){
+  const stocksOnly = S.filter(x=>!isIdx(x));
+  const secs=[...new Set(stocksOnly.map(x=>x.sector).filter(Boolean))].sort();
+  g('fsec').innerHTML='<option value="ALL">सभी सेक्टर</option>'+secs.map(s=>'<option value="'+s+'">'+s+'</option>').join('');
+
+  const lastDates = [...new Set(S.map(x=>x.c_d && x.c_d.length ? x.c_d[x.c_d.length-1][0] : null).filter(Boolean))];
+  const dateLabel = sum && sum.data_as_of_dates && sum.data_as_of_dates.length ? sum.data_as_of_dates.join(', ') : lastDates.join(', ');
+  if(dateLabel) g('data-date-badge').innerText = ' | EOD: ' + dateLabel;
+
+  if(sum && sum.is_stale && sum.stale_warning){
+    g('stale-banner').style.display='block';
+    g('stale-banner').innerText='⚠️ ' + sum.stale_warning;
+  } else {
+    g('stale-banner').style.display='none';
+  }
+
+  const b = stocksOnly.filter(x=>Number(x.change_pct)>0).length;
+  const br = stocksOnly.filter(x=>Number(x.change_pct)<0).length;
+  const active = b + br;
+  const pct = sum && sum.market_mood && sum.market_mood.daily_change_mood ? sum.market_mood.daily_change_mood.bull_pct : (active ? Math.round((b/active)*100) : 0);
+  const bullDisp = sum && sum.market_mood && sum.market_mood.daily_change_mood ? sum.market_mood.daily_change_mood.bull : b;
+  const bearDisp = sum && sum.market_mood && sum.market_mood.daily_change_mood ? sum.market_mood.daily_change_mood.bear : br;
+
+  g('mood-pct').innerText=pct+'% Bull';
+  g('mood-bar').style.width=pct+'%';
+  g('bull-cnt').innerText='Bull: '+bullDisp;
+  g('bear-cnt').innerText='Bear: '+bearDisp;
+
+  const sorted=[...stocksOnly].sort((a,b)=>(Number(b.change_pct)||0)-(Number(a.change_pct)||0));
+  g('gainers').innerHTML=sorted.slice(0,10).map(x=>'<div class="mini-row" onclick="och(\''+x.stock+'\')"><b>'+x.stock+'</b><span style="color:#4ade80">+'+Number(x.change_pct).toFixed(2)+'%</span></div>').join('');
+  g('losers').innerHTML=[...stocksOnly].sort((a,b)=>(Number(a.change_pct)||0)-(Number(b.change_pct)||0)).slice(0,10).map(x=>'<div class="mini-row" onclick="och(\''+x.stock+'\')"><b>'+x.stock+'</b><span style="color:#f87171">'+Number(x.change_pct).toFixed(2)+'%</span></div>').join('');
+
+  const n50 = (sum && sum.indices && sum.indices.NIFTY) || S.find(x=>x.stock==='NIFTY'||x.stock==='NIFTY 50'||x.stock==='^NSEI');
+  const bn = (sum && sum.indices && sum.indices.BANKNIFTY) || S.find(x=>x.stock==='BANKNIFTY'||x.stock==='NIFTY BANK'||x.stock==='^NSEBANK');
+
+  g('n50-v').innerText = n50 ? '₹'+n50.close_price : '-';
+  g('n50-c').innerHTML = n50 ? '<span style="color:'+(Number(n50.change_pct)>=0?'#4ade80':'#f87171')+'">'+Number(n50.change_pct).toFixed(2)+'%</span>' : '-';
+
+  g('bn-v').innerText = bn ? '₹'+bn.close_price : '-';
+  g('bn-c').innerHTML = bn ? '<span style="color:'+(Number(bn.change_pct)>=0?'#4ade80':'#f87171')+'">'+Number(bn.change_pct).toFixed(2)+'%</span>' : '-';
+}
+
+function updateWLUI(){
+g('wlc').innerText=WL.length;g('wlc2').innerText=WL.length;
+const wlStocks=S.filter(x=>WL.includes(x.stock));
+g('wl-side').innerHTML=wlStocks.length?wlStocks.map(x=>'<div class="mini-row" onclick="och(\''+x.stock+'\')"><div><b>'+x.stock+'</b> <span style="color:#94a3b8">₹'+x.close_price+'</span></div><span style="color:'+(x.change_pct>=0?'#4ade80':'#f87171')+'">'+x.change_pct+'%</span></div>').join(''):'<span style="font-size:11px;color:#64748b">किसी स्टॉक पर ☆ दबाकर जोड़ें</span>';
+}
+function star(s){WL=WL.includes(s)?WL.filter(x=>x!==s):[...WL,s];localStorage.setItem('my_wl',JSON.stringify(WL));updateWLUI();run()}
+function pre(t){g('fd').value=t;g('fw').value=t;g('fm').value=t;run()}
+function rst(){g('q').value='';g('fsec').value='ALL';onlyWL=false;onlyVol=false;g('volb').classList.remove('b-bull');g('wlb').classList.remove('active');pre('ALL');g('fmc').value=g('frs').value='ALL';g('fcap').value='99';run()}
+function copyWL(){
+  if(!WL.length) return alert('Watchlist खाली है!');
+  navigator.clipboard.writeText(WL.join(','));
+  alert('✅ Watchlist कॉपी हो गई: ' + WL.join(', ') + '\nअब इसे WhatsApp/Telegram पर भेजकर दूसरे डिवाइस में Paste करें।');
+}
+
+function pasteWL(){
+  const txt = prompt('यहाँ कॉपी की गई Watchlist (जैसे RELIANCE,TCS,INFY) पेस्ट करें:');
+  if(!txt) return;
+  const arr = txt.split(',').map(x=>x.trim().toUpperCase()).filter(Boolean);
+  WL = [...new Set([...WL, ...arr])];
+  localStorage.setItem('my_wl', JSON.stringify(WL));
+  updateWLUI();
+  run();
+  alert('✅ ' + arr.length + ' स्टॉक्स Watchlist में जुड़ गए!');
+}
+
+function run(){
+const q=g('q').value.toUpperCase(),sec=g('fsec').value,d=g('fd').value,w=g('fw').value,m=g('fm').value,mc=g('fmc').value,rs=g('frs').value,cap=parseFloat(g('fcap').value)||0;
+curList=S.filter(s=>!isIdx(s)&&(!onlyWL||WL.includes(s.stock))&&(sec==='ALL'||s.sector===sec)&&s.stock.includes(q)&&(onlyWL||(s.mcap_bn||0)>=cap)&&(d==='ALL'||s.daily===d)&&(w==='ALL'||s.weekly===w)&&(m==='ALL'||s.monthly===m)&&(mc==='ALL'||s.macd===mc)&&(rs!=='GT60'||s.rsi>60)&&(rs!=='LT40'||s.rsi<40)&& checkEMACross(s, parseInt(g('fema_p').value)||9, g('fema_t').value)
+&& (g('fsr').value==='ALL' || (g('fsr').value==='SUP' && s.close_price>=getSR(s).sup && s.close_price<=getSR(s).sup*1.025) || (g('fsr').value==='RES' && s.close_price<=getSR(s).res && s.close_price>=getSR(s).res*0.975))&& (!onlyVol || isHighVol(s))
+);
+const srt=g('fsort').value;
+const gp=x=>Number(x.price||x.close||x.ltp||x.cmp||(x.c_d&&x.c_d.length?x.c_d[x.c_d.length-1][4]:0)||0);curList.sort((a,b)=>srt==='ph'?gp(b)-gp(a):srt==='pl'?gp(a)-gp(b):srt==='ch'?b.change_pct-a.change_pct:srt==='cl'?a.change_pct-b.change_pct:srt==='rh'?b.rsi-a.rsi:(b.mcap_bn||b.mcap||0)-(a.mcap_bn||a.mcap||0));
+
+
+g('cnt').innerText='📊 कुल '+curList.length+' स्टॉक्स मिले';
+g('list').innerHTML=curList.map(s=>{
+  const sr = getSR(s);
+  const hv = isHighVol(s) ? '<span style="background:#7c2d12;color:#fdba74;font-size:10px;padding:2px 5px;border-radius:4px;margin-left:5px">🔥 Vol</span>' : '';
+  return '<div class="card" onclick="och(\''+s.stock+'\')"><div class="row"><div><button class="star '+(WL.includes(s.stock)?'saved':'')+'" onclick="event.stopPropagation();star(\''+s.stock+'\')">'+(WL.includes(s.stock)?'★':'☆')+'</button><strong style="font-size:17px">'+s.stock+'</strong><span class="sec-tag">'+(s.sector||'NSE')+'</span>'+hv+'</div><div style="text-align:right"><strong>₹'+s.close_price+'</strong> <span style="color:'+(s.change_pct>=0?'#4ade80':'#f87171')+';font-size:12px">('+s.change_pct+'%)</span></div></div><div class="bdgs"><div class="bdg '+(s.daily==='Bullish'?'bull':'bear')+'">D: '+s.daily+'</div><div class="bdg '+(s.weekly==='Bullish'?'bull':'bear')+'">W: '+s.weekly+'</div><div class="bdg '+(s.monthly==='Bullish'?'bull':'bear')+'">M: '+s.monthly+'</div></div><div class="ind"><span>RSI: <b style="color:#fff">'+s.rsi+'</b></span><span>MACD: <b style="color:'+(s.macd==='Bullish'?'#34d399':'#f87171')+'">'+s.macd+'</b></span><span>Sup: <b style="color:#34d399">₹'+sr.sup.toFixed(0)+'</b></span><span>Res: <b style="color:#f87171">₹'+sr.res.toFixed(0)+'</b></span><span>50D: <b style="color:#fff">₹'+s.sma_50+'</b></span><button class="cbtn" onclick="och(\''+s.stock+'\')">🕯️ Chart</button></div></div>';
+}).join('');
+}
+
+function dlCSV(){
+if(!curList.length)return;
+const rows=[['Stock','Sector','Price','Change%','Daily','Weekly','Monthly','RSI','MACD','50DMA','200DMA'],...curList.map(s=>[s.stock,s.sector,s.close_price,s.change_pct,s.daily,s.weekly,s.monthly,s.rsi,s.macd,s.sma_50,s.sma_200])];
+const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(rows.map(r=>r.join(',')).join('\n'));a.download='nifty_screener.csv';a.click();
+}
+function calcEMA(arr, p){
+  if(!p||p<2)return [];
+  const k=2/(p+1); let ema=[arr[0]];
+  for(let i=1;i<arr.length;i++)ema.push(arr[i]*k+ema[i-1]*(1-k));
+  return ema;
+}
+
+function getSR(s){
+  if(!s.c_d || s.c_d.length < 5) return {sup: s.sma_200 || 0, res: s.sma_50 || 0};
+  const recent = s.c_d.slice(-30);
+  return { sup: Math.min(...recent.map(x=>x[3])), res: Math.max(...recent.map(x=>x[2])) };
+}
+function isHighVol(s){
+  if(!s.c_d || s.c_d.length < 11) return false;
+  const vols = s.c_d.slice(-11, -1).map(x=>x[5]||0);
+  const avg = vols.reduce((a,b)=>a+b,0)/10;
+  return (s.c_d[s.c_d.length-1][5]||0) > avg * 1.5;
+}
+
+function checkEMACross(s, period, dir){
+  if(dir==='ALL') return true;
+  if(!s.c_d || s.c_d.length < 3) return false;
+  const closes = s.c_d.map(x=>x[4]), ema = calcEMA(closes, period), n = closes.length - 1;
+  if(dir==='UP') return closes[n-1] <= ema[n-1] && closes[n] > ema[n];
+  if(dir==='DOWN') return closes[n-1] >= ema[n-1] && closes[n] < ema[n];
+  return true;
+}
+
+function och(s){cs=S.find(x=>x.stock===s);if(cs&&cs.c_d){g('mod').style.display='flex';stf('d')}}
+function stf(t){ctf=t;document.querySelectorAll('.tf').forEach(b=>b.classList.remove('active'));g('b'+t).classList.add('active');g('mt').innerText='🕯️ '+cs.stock+' • '+(t==='d'?'Daily':t==='w'?'Weekly':'Monthly')+' | ₹'+cs.close_price;drw(-1)}
+
+function drw(hi){
+const cv=g('cv'),ctx=cv.getContext('2d'),c=cs['c_'+ctf];ctx.clearRect(0,0,cv.width,cv.height);
+const maxP=Math.max(...c.map(x=>x[2])),minP=Math.min(...c.map(x=>x[3])),maxV=Math.max(...c.map(x=>x[5]||1)),pad=48,chartH=cv.height-95,w=(cv.width-68)/c.length;
+const getY=p=>20+((maxP-p)/(maxP-minP||1))*chartH;
+
+ctx.strokeStyle='#1e293b';ctx.fillStyle='#94a3b8';ctx.font='11px Arial';
+for(let i=0;i<=4;i++){let p=minP+(maxP-minP)*(i/4),y=getY(p);ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(cv.width-15,y);ctx.stroke();ctx.fillText('₹'+p.toFixed(0),4,y+4)}
+
+const step=Math.max(1,Math.floor(c.length/6));
+c.forEach((d,i)=>{
+const x=pad+i*w+w/2,o=getY(d[1]),h=getY(d[2]),l=getY(d[3]),cl=getY(d[4]),b=d[4]>=d[1];
+ctx.strokeStyle=b?'#22c55e':'#ef4444';ctx.fillStyle=b?'#22c55e':'#ef4444';
+ctx.beginPath();ctx.moveTo(x,h);ctx.lineTo(x,l);ctx.stroke();
+ctx.fillRect(x-w*0.3,Math.min(o,cl),w*0.6,Math.max(Math.abs(cl-o),2));
+if(d[5]){const vh=((d[5]/maxV)*45);ctx.fillStyle=b?'rgba(34,197,94,0.35)':'rgba(239,68,68,0.35)';ctx.fillRect(x-w*0.3,cv.height-22-vh,w*0.6,vh)}
+if(i === c.length - 1){
+  ctx.fillStyle='#38bdf8';
+  ctx.font='bold 11px Arial';
+  ctx.fillText(d[0], Math.min(x-20, cv.width-55), cv.height-6);
+  ctx.font='11px Arial';
+  ctx.fillStyle='#94a3b8';
+} else if(i%step===0 && (c.length - 1 - i) > Math.floor(step*0.6)){
+  ctx.fillText(d[0], x-15, cv.height-6);
+}
+});
+
+const closes=c.map(x=>x[4]), p1=parseInt(g('ema1').value), p2=parseInt(g('ema2').value);
+const drawLine=(vals,col)=>{if(!vals.length)return;ctx.strokeStyle=col;ctx.lineWidth=1.8;ctx.beginPath();vals.forEach((v,i)=>{const x=pad+i*w+w/2,y=getY(v);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y)});ctx.stroke();ctx.lineWidth=1};
+const e1=calcEMA(closes,p1), e2=calcEMA(closes,p2);
+drawLine(e1,'#facc15'); drawLine(e2,'#c084fc');
+
+const a=hi>=0?c[hi]:c[c.length-1], idx=hi>=0?hi:c.length-1;
+g('ohlc').innerHTML='📅 <b>'+a[0]+'</b> | O:<b>₹'+a[1]+'</b> H:<b style="color:#4ade80">₹'+a[2]+'</b> L:<b style="color:#f87171">₹'+a[3]+'</b> C:<b style="color:#38bdf8">₹'+a[4]+'</b>';
+g('ema-leg').innerHTML=(e1.length?'<span style="color:#facc15">EMA'+p1+': ₹'+e1[idx].toFixed(1)+'</span> ':'')+(e2.length?'<span style="color:#c084fc">EMA'+p2+': ₹'+e2[idx].toFixed(1)+'</span>':'');
+
+if(hi>=0){const hx=pad+hi*w+w/2,hy=getY(a[4]);ctx.strokeStyle='#38bdf8';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(hx,15);ctx.lineTo(hx,cv.height-22);ctx.moveTo(pad,hy);ctx.lineTo(cv.width-15,hy);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#0284c7';ctx.fillRect(2,hy-9,44,18);ctx.fillStyle='#fff';ctx.fillText('₹'+a[4],4,hy+4)}
+}
+const cvEl=g('cv');
+function mv(x){if(!cs)return;const r=cvEl.getBoundingClientRect(),c=cs['c_'+ctf],w=(cvEl.width-68)/c.length,i=Math.floor(((x-r.left)*(cvEl.width/r.width)-48)/w);if(i>=0&&i<c.length)drw(i)}
+cvEl.addEventListener('mousemove',e=>mv(e.clientX));cvEl.addEventListener('touchmove',e=>{e.preventDefault();mv(e.touches[0].clientX)},{passive:false});
+function swTab(idx, btn){
+  document.querySelectorAll('.mtabs button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.layout > div').forEach((d,i)=>d.classList.toggle('hide-m', i!==idx));
+}
+if(window.innerWidth<=1050) swTab(1, document.querySelector('.mtabs button'));
+</script>
+</body>
+</html>
+<!-- END -->
