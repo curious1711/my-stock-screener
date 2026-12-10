@@ -84,7 +84,7 @@ canvas{width:100%;height:380px;display:block;background:#0b1120;cursor:crosshair
 <div><label>Daily</label><select id="fd" onchange="run()"><option value="ALL">सभी</option><option value="Bullish">🟢 Bullish</option><option value="Bearish">🔴 Bearish</option></select></div>
 <div><label>Weekly</label><select id="fw" onchange="run()"><option value="ALL">सभी</option><option value="Bullish">🟢 Bullish</option><option value="Bearish">🔴 Bearish</option></select></div>
 <div><label>Monthly</label><select id="fm" onchange="run()"><option value="ALL">सभी</option><option value="Bullish">🟢 Bullish</option><option value="Bearish">🔴 Bearish</option></select></div>
-<div><label>Support / Resistance</label>...</div>
+<div><label>Support / Resistance</label><select id="fsr" onchange="run()"><option value="ALL">सभी लेवल्स</option><option value="SUP">🟢 Support के ऊपर क्लोज़</option><option value="RES">🔴 Resistance के नीचे क्लोज़</option></select></div>
 <div><label>MACD</label><select id="fmc" onchange="run()"><option value="ALL">सभी</option><option value="Bullish">🟢 Bullish</option><option value="Bearish">🔴 Bearish</option></select></div>
 <div><label>RSI (14)</label><select id="frs" onchange="run()"><option value="ALL">सभी</option><option value="GT60">🔥 RSI > 60</option><option value="LT40">❄️ RSI < 40</option></select></div>
 <div><label>Min MCap (Bn)</label><input type="number" id="fcap" value="99" onkeyup="run()" onchange="run()"></div>
@@ -185,8 +185,13 @@ if(!curList.length)return;
 const rows=[['Stock','Sector','Price','Change%','Daily','Weekly','Monthly','RSI','MACD','50DMA','200DMA'],...curList.map(s=>[s.stock,s.sector,s.close_price,s.change_pct,s.daily,s.weekly,s.monthly,s.rsi,s.macd,s.sma_50,s.sma_200])];
 const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(rows.map(r=>r.join(',')).join('\n'));a.download='nifty_screener.csv';a.click();
 }
-
 function calcEMA(arr, p){
+  if(!p||p<2)return [];
+  const k=2/(p+1); let ema=[arr[0]];
+  for(let i=1;i<arr.length;i++)ema.push(arr[i]*k+ema[i-1]*(1-k));
+  return ema;
+}
+
 function getSR(s){
   if(!s.c_d || s.c_d.length < 5) return {sup: s.sma_200 || 0, res: s.sma_50 || 0};
   const recent = s.c_d.slice(-30);
@@ -200,12 +205,6 @@ function checkEMACross(s, period, dir){
   if(dir==='UP') return closes[n-1] <= ema[n-1] && closes[n] > ema[n];
   if(dir==='DOWN') return closes[n-1] >= ema[n-1] && closes[n] < ema[n];
   return true;
-}
-  
-if(!p||p<2)return [];
-const k=2/(p+1); let ema=[arr[0]];
-for(let i=1;i<arr.length;i++)ema.push(arr[i]*k+ema[i-1]*(1-k));
-return ema;
 }
 
 function och(s){cs=S.find(x=>x.stock===s);if(cs&&cs.c_d){g('mod').style.display='flex';stf('d')}}
