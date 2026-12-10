@@ -20,7 +20,7 @@ sectors = {
     "BHARTIARTL.NS": "Telecom", "IDEA.NS": "Telecom", "INDIGO.NS": "Services", "INDHOTEL.NS": "Services", "ZOMATO.NS": "Services"
 }
 
-symbols = list(sectors.keys())
+symbols = list(sectors.keys()) + ["^NSEI", "^NSEBANK"]
 data = yf.download(symbols, period="2y", group_by="ticker", threads=True, progress=False)
 screener_results = []
 
@@ -83,8 +83,8 @@ for symbol in symbols:
         macd_sig = "Bullish" if float(macd_line.iloc[-1]) > float(signal_line.iloc[-1]) else "Bearish"
 
         screener_results.append({
-            "stock": symbol.replace(".NS", ""),
-            "sector": sectors.get(symbol, "Other"),
+            "stock": "NIFTY" if symbol == "^NSEI" else ("BANKNIFTY" if symbol == "^NSEBANK" else symbol.replace(".NS", "")),
+            "sector": "Index" if symbol in ["^NSEI", "^NSEBANK"] else sectors.get(symbol, "Other"),
             "close_price": current_close,
             "change_pct": change_pct,
             "mcap_bn": round(float(mcap) / 1_000_000_000, 1),
