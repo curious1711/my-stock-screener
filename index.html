@@ -203,6 +203,12 @@ function getSR(s){
   const recent = s.c_d.slice(-30);
   return { sup: Math.min(...recent.map(x=>x[3])), res: Math.max(...recent.map(x=>x[2])) };
 }
+function isHighVol(s){
+  if(!s.c_d || s.c_d.length < 11) return false;
+  const vols = s.c_d.slice(-11, -1).map(x=>x[5]||0);
+  const avg = vols.reduce((a,b)=>a+b,0)/10;
+  return (s.c_d[s.c_d.length-1][5]||0) > avg * 1.5;
+}
 
 function checkEMACross(s, period, dir){
   if(dir==='ALL') return true;
