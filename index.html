@@ -84,6 +84,7 @@ canvas{width:100%;height:380px;display:block;background:#0b1120;cursor:crosshair
 <div><label>Daily</label><select id="fd" onchange="run()"><option value="ALL">सभी</option><option value="Bullish">🟢 Bullish</option><option value="Bearish">🔴 Bearish</option></select></div>
 <div><label>Weekly</label><select id="fw" onchange="run()"><option value="ALL">सभी</option><option value="Bullish">🟢 Bullish</option><option value="Bearish">🔴 Bearish</option></select></div>
 <div><label>Monthly</label><select id="fm" onchange="run()"><option value="ALL">सभी</option><option value="Bullish">🟢 Bullish</option><option value="Bearish">🔴 Bearish</option></select></div>
+<div><label>Support / Resistance</label>...</div>
 <div><label>MACD</label><select id="fmc" onchange="run()"><option value="ALL">सभी</option><option value="Bullish">🟢 Bullish</option><option value="Bearish">🔴 Bearish</option></select></div>
 <div><label>RSI (14)</label><select id="frs" onchange="run()"><option value="ALL">सभी</option><option value="GT60">🔥 RSI > 60</option><option value="LT40">❄️ RSI < 40</option></select></div>
 <div><label>Min MCap (Bn)</label><input type="number" id="fcap" value="99" onkeyup="run()" onchange="run()"></div>
@@ -98,6 +99,16 @@ canvas{width:100%;height:380px;display:block;background:#0b1120;cursor:crosshair
 </div>
 <div class="cnt">
   <span id="cnt">डेटा लोड हो रहा है...</span>
+  <div style="display:flex;align-items:center;gap:5px;background:#111827;padding:3px 7px;border-radius:6px;border:1px solid #334155">
+  <span style="font-size:11px;color:#facc15;font-weight:bold">EMA:</span>
+  <input type="number" id="fema_p" value="9" onchange="run()" onkeyup="run()" style="width:45px;padding:3px;text-align:center;color:#facc15;border-color:#facc15;font-weight:bold">
+  <select id="fema_t" onchange="run()" style="width:auto;padding:3px 6px;border:none;background:#1e293b">
+    <option value="ALL">EMA Cross: सभी</option>
+    <option value="UP">🟢 Cross Above (ऊपर क्लोज़)</option>
+    <option value="DOWN">🔴 Cross Below (नीचे क्लोज़)</option>
+  </select>
+</div>
+
   <select id="fsort" onchange="run()" style="width:auto;padding:4px 8px">
     <option value="mcap">Sort: Market Cap</option>
     <option value="ph">Price: High → Low</option>
@@ -158,7 +169,9 @@ function rst(){g('q').value='';g('fsec').value='ALL';onlyWL=false;g('wlb').class
 
 function run(){
 const q=g('q').value.toUpperCase(),sec=g('fsec').value,d=g('fd').value,w=g('fw').value,m=g('fm').value,mc=g('fmc').value,rs=g('frs').value,cap=parseFloat(g('fcap').value)||0;
-curList=S.filter(s=>(!onlyWL||WL.includes(s.stock))&&(sec==='ALL'||s.sector===sec)&&s.stock.includes(q)&&(onlyWL||(s.mcap_bn||0)>=cap)&&(d==='ALL'||s.daily===d)&&(w==='ALL'||s.weekly===w)&&(m==='ALL'||s.monthly===m)&&(mc==='ALL'||s.macd===mc)&&(rs!=='GT60'||s.rsi>60)&&(rs!=='LT40'||s.rsi<40));
+curList=S.filter(s=>(!onlyWL||WL.includes(s.stock))&&(sec==='ALL'||s.sector===sec)&&s.stock.includes(q)&&(onlyWL||(s.mcap_bn||0)>=cap)&&(d==='ALL'||s.daily===d)&&(w==='ALL'||s.weekly===w)&&(m==='ALL'||s.monthly===m)&&(mc==='ALL'||s.macd===mc)&&(rs!=='GT60'||s.rsi>60)&&(rs!=='LT40'||s.rsi<40)&& checkEMACross(s, parseInt(g('fema_p').value)||9, g('fema_t').value)
+&& (g('fsr').value==='ALL' || (g('fsr').value==='SUP' && s.close_price>=getSR(s).sup && s.close_price<=getSR(s).sup*1.025) || (g('fsr').value==='RES' && s.close_price<=getSR(s).res && s.close_price>=getSR(s).res*0.975))
+);
 const srt=g('fsort').value;
 const gp=x=>Number(x.price||x.close||x.ltp||x.cmp||(x.c_d&&x.c_d.length?x.c_d[x.c_d.length-1][4]:0)||0);curList.sort((a,b)=>srt==='ph'?gp(b)-gp(a):srt==='pl'?gp(a)-gp(b):srt==='ch'?b.change_pct-a.change_pct:srt==='cl'?a.change_pct-b.change_pct:srt==='rh'?b.rsi-a.rsi:(b.mcap_bn||b.mcap||0)-(a.mcap_bn||a.mcap||0));
 
@@ -174,6 +187,21 @@ const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encode
 }
 
 function calcEMA(arr, p){
+function getSR(s){
+  if(!s.c_d || s.c_d.length < 5) return {sup: s.sma_200 || 0, res: s.sma_50 || 0};
+  const recent = s.c_d.slice(-30);
+  return { sup: Math.min(...recent.map(x=>x[3])), res: Math.max(...recent.map(x=>x[2])) };
+}
+
+function checkEMACross(s, period, dir){
+  if(dir==='ALL') return true;
+  if(!s.c_d || s.c_d.length < 3) return false;
+  const closes = s.c_d.map(x=>x[4]), ema = calcEMA(closes, period), n = closes.length - 1;
+  if(dir==='UP') return closes[n-1] <= ema[n-1] && closes[n] > ema[n];
+  if(dir==='DOWN') return closes[n-1] >= ema[n-1] && closes[n] < ema[n];
+  return true;
+}
+  
 if(!p||p<2)return [];
 const k=2/(p+1); let ema=[arr[0]];
 for(let i=1;i<arr.length;i++)ema.push(arr[i]*k+ema[i-1]*(1-k));
