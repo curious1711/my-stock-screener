@@ -68,6 +68,22 @@ canvas{width:100%;height:380px;display:block;background:#0b1120;cursor:crosshair
 <div class="layout">
 <div>
 <div class="side-box">
+  <div class="side-title"><span>📈 इंडेक्स पल्स (Nifty / BankNifty)</span></div>
+  <div id="idx-box" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center">
+    <div style="background:#090d16;padding:8px;border-radius:8px;border:1px solid #1e293b">
+      <div style="font-size:11px;color:#94a3b8">NIFTY 50</div>
+      <div id="n50-v" style="font-weight:bold;font-size:14px;margin:2px 0">-</div>
+      <div id="n50-c" style="font-size:11px">-</div>
+    </div>
+    <div style="background:#090d16;padding:8px;border-radius:8px;border:1px solid #1e293b">
+      <div style="font-size:11px;color:#94a3b8">BANK NIFTY</div>
+      <div id="bn-v" style="font-weight:bold;font-size:14px;margin:2px 0">-</div>
+      <div id="bn-c" style="font-size:11px">-</div>
+    </div>
+  </div>
+</div>
+
+<div class="side-box">
 <div class="side-title"><span>📊 मार्केट मूड (Daily)</span><span id="mood-pct">-</span></div>
 <div class="bar-wrap"><div class="bar-fill" id="mood-bar" style="width:50%"></div></div>
 <div style="display:flex;justify-content:space-between;font-size:11px;color:#94a3b8"><span id="bull-cnt" style="color:#34d399">Bull: 0</span><span id="bear-cnt" style="color:#f87171">Bear: 0</span></div>
@@ -125,7 +141,7 @@ canvas{width:100%;height:380px;display:block;background:#0b1120;cursor:crosshair
 </div>
 
 <div>
-<div class="side-box"><div class="side-title"><span>⭐ मेरी Watchlist (<span id="wlc2">0</span>)</span><span style="display:flex;gap:4px"><button onclick="copyWL()" style="background:#1e293b;color:#38bdf8;border:1px solid #334155;border-radius:4px;padding:2px 6px;font-size:10px;cursor:pointer">📤 Copy</button><button onclick="pasteWL()" style="background:#1e293b;color:#4ade80;border:1px solid #334155;border-radius:4px;padding:2px 6px;font-size:10px;cursor:pointer">📥 Paste</button></span></div><div id="wl-side"><span style="font-size:11px;color:#64748b">किसी स्टॉक पर ☆ दबाकर जोड़ें</span></div></div>
+<div class="side-box"><div class="side-title"><span>⭐ Watchlist (<span id="wlc2">0</span>)</span><span style="display:flex;gap:4px"><button onclick="copyWL()" style="background:#1e293b;color:#38bdf8;border:1px solid #334155;border-radius:4px;padding:2px 6px;font-size:10px;cursor:pointer;white-space:nowrap">📤 Copy</button><button onclick="pasteWL()" style="background:#1e293b;color:#4ade80;border:1px solid #334155;border-radius:4px;padding:2px 6px;font-size:10px;cursor:pointer;white-space:nowrap">📥 Paste</button></span></div><div id="wl-side"><span style="font-size:11px;color:#64748b">किसी स्टॉक पर ☆ दबाकर जोड़ें</span></div></div>
 </div>
 </div>
 
