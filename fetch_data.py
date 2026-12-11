@@ -69,6 +69,7 @@ def fetch_and_build(expected_latest_date: str | None = None) -> None:
     data = yf.download(
         symbols,
         period="2y",
+        interval="1d",
         group_by="ticker",
         auto_adjust=False,
         threads=True,
@@ -184,4 +185,4 @@ def fetch_and_build(expected_latest_date: str | None = None) -> None:
 
 
 if __name__ == "__main__":
-    fetch_and_build(expected_latest_date="10 Dec")
+    fetch_and_build(expected_latest_date="None")
