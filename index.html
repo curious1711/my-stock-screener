@@ -173,6 +173,8 @@ Promise.all([
   fetch('./eod_summary.json?t='+Date.now(), {cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)
 ]).then(([d, sum])=>{
   S = Array.isArray(d) ? d : [];
+  S.forEach(x=>{if(x.c_d&&x.c_d.length>=2){const lc=x.c_d[x.c_d.length-1][4],pc=x.c_d[x.c_d.length-2][4];x.close_price=lc;if(pc)x.change_pct=+(((lc-pc)/pc)*100).toFixed(2);}});
+  if(sum&&sum.indices)sum.indices={}; 
   init(sum);
   run();
 }).catch(e=>{g('cnt').innerText='❌ Error: '+e.message});
@@ -183,7 +185,7 @@ function init(sum){
   g('fsec').innerHTML='<option value="ALL">सभी सेक्टर</option>'+secs.map(s=>'<option value="'+s+'">'+s+'</option>').join('');
 
   const lastDates = [...new Set(S.map(x=>x.c_d && x.c_d.length ? x.c_d[x.c_d.length-1][0] : null).filter(Boolean))];
-  const dateLabel = sum && sum.data_as_of_dates && sum.data_as_of_dates.length ? sum.data_as_of_dates.join(', ') : lastDates.join(', ');
+  const dateLabel = lastDates.length ? lastDates[lastDates.length-1] : '';
   if(dateLabel) g('data-date-badge').innerText = ' | EOD: ' + dateLabel;
 
   g('stale-banner').style.display='none';
