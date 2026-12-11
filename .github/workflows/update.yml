@@ -20,6 +20,6 @@ jobs:
       - run: |
           git config --global user.name "Auto Bot"
           git config --global user.email "bot@example.com"
-          git add eod_data.json
+          git add eod_data.json eod_summary.json
           git commit -m "Updated EOD data" || exit 0
           git push
