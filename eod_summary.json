@@ -1,162 +1,162 @@
 {
-  "generated_at_ist": "2026-12-11T01:15:20.745641+05:30",
+  "generated_at_ist": "2026-12-11T17:27:25.128200+05:30",
   "data_as_of_dates": [
-    "09 Dec"
+    "11 Dec"
   ],
   "is_stale": true,
-  "stale_warning": "Alert: File me abhi tak '['09 Dec']' ka hi data hai ('10 Dec' missing hai).",
+  "stale_warning": "Alert: File me abhi tak '['11 Dec']' ka hi data hai ('None' missing hai).",
   "indices": {
     "NIFTY": {
       "symbol": "NIFTY",
-      "date": "09 Dec",
-      "close_price": 25963.35,
-      "change_pct": 0.11
+      "date": "11 Dec",
+      "close_price": 25921.8,
+      "change_pct": 0.79
     },
     "BANKNIFTY": {
       "symbol": "BANKNIFTY",
-      "date": "09 Dec",
-      "close_price": 64295.95,
-      "change_pct": 0.22
+      "date": "11 Dec",
+      "close_price": 64552.9,
+      "change_pct": 1.07
     }
   },
   "market_mood": {
     "total_stocks": 85,
     "daily_change_mood": {
-      "bull": 31,
-      "bear": 53,
-      "flat": 1,
-      "bull_pct": 37,
-      "bear_pct": 63
+      "bull": 53,
+      "bear": 32,
+      "flat": 0,
+      "bull_pct": 62,
+      "bear_pct": 38
     },
     "technical_trend_mood": {
-      "bull": 49,
-      "bear": 36,
-      "bull_pct": 58,
-      "bear_pct": 42
+      "bull": 51,
+      "bear": 34,
+      "bull_pct": 60,
+      "bear_pct": 40
     }
   },
   "top_gainers": [
     {
-      "stock": "HCLTECH",
-      "sector": "IT",
-      "close_price": 1604.6,
-      "change_pct": 3.19
+      "stock": "TVSMOTOR",
+      "sector": "Auto",
+      "close_price": 4480.0,
+      "change_pct": 3.7
+    },
+    {
+      "stock": "BPCL",
+      "sector": "Energy",
+      "close_price": 305.0,
+      "change_pct": 3.11
+    },
+    {
+      "stock": "AXISBANK",
+      "sector": "Banking",
+      "close_price": 1467.5,
+      "change_pct": 3.05
+    },
+    {
+      "stock": "BAJAJHLDNG",
+      "sector": "Finance",
+      "close_price": 12175.0,
+      "change_pct": 2.89
+    },
+    {
+      "stock": "INDIGO",
+      "sector": "Services",
+      "close_price": 5820.0,
+      "change_pct": 2.75
     },
     {
       "stock": "MOTHERSON",
       "sector": "Auto",
-      "close_price": 169.8,
-      "change_pct": 2.91
+      "close_price": 169.25,
+      "change_pct": 2.58
     },
     {
-      "stock": "DMART",
+      "stock": "PIDILITIND",
       "sector": "Consumer",
-      "close_price": 3585.0,
-      "change_pct": 2.63
+      "close_price": 1638.0,
+      "change_pct": 2.39
     },
     {
-      "stock": "POWERGRID",
-      "sector": "Energy",
-      "close_price": 269.0,
-      "change_pct": 2.44
+      "stock": "BAJAJ-AUTO",
+      "sector": "Auto",
+      "close_price": 10450.0,
+      "change_pct": 2.2
     },
     {
-      "stock": "CANBK",
-      "sector": "Banking",
-      "close_price": 136.0,
-      "change_pct": 2.29
+      "stock": "M&M",
+      "sector": "Auto",
+      "close_price": 3480.0,
+      "change_pct": 2.17
     },
     {
-      "stock": "PNB",
-      "sector": "Banking",
-      "close_price": 153.52,
-      "change_pct": 2.28
-    },
-    {
-      "stock": "TORNTPHARM",
-      "sector": "Pharma",
-      "close_price": 5030.0,
-      "change_pct": 2.13
-    },
-    {
-      "stock": "ZYDUSLIFE",
-      "sector": "Pharma",
-      "close_price": 1230.0,
-      "change_pct": 2.07
-    },
-    {
-      "stock": "INFY",
-      "sector": "IT",
-      "close_price": 1252.8,
-      "change_pct": 1.94
-    },
-    {
-      "stock": "INDHOTEL",
-      "sector": "Services",
-      "close_price": 920.9,
-      "change_pct": 1.81
+      "stock": "BAJFINANCE",
+      "sector": "Finance",
+      "close_price": 1096.0,
+      "change_pct": 2.11
     }
   ],
   "top_losers": [
     {
-      "stock": "VBL",
-      "sector": "FMCG",
-      "close_price": 433.0,
-      "change_pct": -3.11
+      "stock": "DRREDDY",
+      "sector": "Pharma",
+      "close_price": 1367.8,
+      "change_pct": -3.47
     },
     {
-      "stock": "ABB",
+      "stock": "CGPOWER",
       "sector": "Capital Goods",
-      "close_price": 7291.0,
-      "change_pct": -2.91
+      "close_price": 785.1,
+      "change_pct": -2.34
     },
     {
-      "stock": "HEROMOTOCO",
-      "sector": "Auto",
-      "close_price": 5435.0,
-      "change_pct": -2.51
+      "stock": "INFY",
+      "sector": "IT",
+      "close_price": 1204.0,
+      "change_pct": -1.95
     },
     {
       "stock": "ADANIENT",
       "sector": "Metal",
-      "close_price": 2514.0,
-      "change_pct": -2.06
+      "close_price": 2475.4,
+      "change_pct": -1.48
     },
     {
-      "stock": "DLF",
-      "sector": "Infra",
-      "close_price": 788.0,
-      "change_pct": -1.94
+      "stock": "VEDL",
+      "sector": "Metal",
+      "close_price": 233.99,
+      "change_pct": -1.38
     },
     {
-      "stock": "AMBUJACEM",
-      "sector": "Infra",
-      "close_price": 366.9,
-      "change_pct": -1.74
+      "stock": "HCLTECH",
+      "sector": "IT",
+      "close_price": 1536.1,
+      "change_pct": -1.31
     },
     {
-      "stock": "ONGC",
-      "sector": "Energy",
-      "close_price": 221.59,
-      "change_pct": -1.52
+      "stock": "WIPRO",
+      "sector": "IT",
+      "close_price": 197.74,
+      "change_pct": -1.14
     },
     {
-      "stock": "NTPC",
-      "sector": "Energy",
-      "close_price": 317.8,
-      "change_pct": -1.46
-    },
-    {
-      "stock": "POLYCAB",
+      "stock": "SUZLON",
       "sector": "Capital Goods",
-      "close_price": 7539.5,
-      "change_pct": -1.42
+      "close_price": 34.0,
+      "change_pct": -1.13
     },
     {
-      "stock": "DABUR",
-      "sector": "FMCG",
-      "close_price": 402.4,
-      "change_pct": -1.35
+      "stock": "SIEMENS",
+      "sector": "Capital Goods",
+      "close_price": 3630.7,
+      "change_pct": -1.07
+    },
+    {
+      "stock": "ABB",
+      "sector": "Capital Goods",
+      "close_price": 7343.0,
+      "change_pct": -1.02
     }
   ]
 }
