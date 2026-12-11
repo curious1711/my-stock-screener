@@ -112,6 +112,7 @@ canvas{width:100%;height:380px;display:block;background:#0b1120;cursor:crosshair
 <button class="btn b-wl" id="wlb" onclick="onlyWL=!onlyWL;this.classList.toggle('active',onlyWL);run()">⭐ Watchlist (<span id="wlc">0</span>)</button>
 <button class="btn b-bull" onclick="pre('Bullish')">🟢 तीनों Bullish</button>
 <button class="btn" style="background:#7c3aed;color:#fff" onclick="udtsPreset()">⚡ UDTS Setup</button>
+<button class="btn" style="background:#991b1b;color:#fff" onclick="udtsBearPreset()">⚡ UDTS Bearish</button>
 <button class="btn b-bear" onclick="pre('Bearish')">🔴 तीनों Bearish</button>
 <button class="btn b-csv" onclick="dlCSV()">📥 Excel/CSV</button>
 <button class="btn" id="volb" onclick="onlyVol=!onlyVol;this.classList.toggle('b-bull',onlyVol);run()">🔥 High Volume</button>
@@ -252,6 +253,15 @@ function udtsPreset(){
   g('fsort').value='ch';
   run();
 }
+function udtsBearPreset(){
+  rst();
+  g('fd').value='Bearish';
+  g('fw').value='Bearish';
+  g('fmc').value='Bearish';
+  g('fsort').value='cl';
+  run();
+}
+
   function rst(){
   g('q').value='';
   g('fsec').value='ALL';
