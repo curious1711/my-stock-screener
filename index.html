@@ -243,7 +243,20 @@ g('wl-side').innerHTML=wlStocks.length?wlStocks.map(x=>'<div class="mini-row" on
 }
 function star(s){WL=WL.includes(s)?WL.filter(x=>x!==s):[...WL,s];localStorage.setItem('my_wl',JSON.stringify(WL));updateWLUI();run()}
 function pre(t){g('fd').value=t;g('fw').value=t;g('fm').value=t;run()}
-function rst(){g('q').value='';g('fsec').value='ALL';onlyWL=false;onlyVol=false;g('volb').classList.remove('b-bull');g('wlb').classList.remove('active');pre('ALL');g('fmc').value=g('frs').value='ALL';g('fcap').value='99';run()}
+function rst(){
+  g('q').value='';
+  g('fsec').value='ALL';
+  if(g('fsr')) g('fsr').value='ALL';
+  if(g('fcross')) g('fcross').value='ALL';
+  onlyWL=false;
+  onlyVol=false;
+  g('volb').classList.remove('b-bull');
+  g('wlb').classList.remove('active');
+  g('fd').value='ALL'; g('fw').value='ALL'; g('fm').value='ALL';
+  g('fmc').value='ALL'; g('frs').value='ALL';
+  g('fcap').value='10';
+  run();
+}
 function copyWL(){
   if(!WL.length) return alert('Watchlist खाली है!');
   navigator.clipboard.writeText(WL.join(','));
