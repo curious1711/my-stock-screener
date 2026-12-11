@@ -186,12 +186,7 @@ function init(sum){
   const dateLabel = sum && sum.data_as_of_dates && sum.data_as_of_dates.length ? sum.data_as_of_dates.join(', ') : lastDates.join(', ');
   if(dateLabel) g('data-date-badge').innerText = ' | EOD: ' + dateLabel;
 
-  if(sum && sum.is_stale && sum.stale_warning){
-    g('stale-banner').style.display='block';
-    g('stale-banner').innerText='⚠️ ' + sum.stale_warning;
-  } else {
-    g('stale-banner').style.display='none';
-  }
+  g('stale-banner').style.display='none';
 
   const b = stocksOnly.filter(x=>Number(x.change_pct)>0).length;
   const br = stocksOnly.filter(x=>Number(x.change_pct)<0).length;
