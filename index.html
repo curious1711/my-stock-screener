@@ -213,9 +213,9 @@ function init(sum){
   const b = stocksOnly.filter(x=>Number(x.change_pct)>0).length;
   const br = stocksOnly.filter(x=>Number(x.change_pct)<0).length;
   const active = b + br;
-  const pct = sum && sum.market_mood && sum.market_mood.daily_change_mood ? sum.market_mood.daily_change_mood.bull_pct : (active ? Math.round((b/active)*100) : 0);
-  const bullDisp = sum && sum.market_mood && sum.market_mood.daily_change_mood ? sum.market_mood.daily_change_mood.bull : b;
-  const bearDisp = sum && sum.market_mood && sum.market_mood.daily_change_mood ? sum.market_mood.daily_change_mood.bear : br;
+    const pct = active ? Math.round((b/active)*100) : 0;
+  const bullDisp = b;
+  const bearDisp = br;
 
   g('mood-pct').innerText=pct+'% Bull';
   g('mood-bar').style.width=pct+'%';
