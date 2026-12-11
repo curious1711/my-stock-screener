@@ -26,8 +26,8 @@ symbols = list(sectors.keys()) + ["^NSEI", "^NSEBANK"]
 
 def calc_rsi(series: pd.Series, period: int = 14) -> float:
     delta = series.diff()
-    gain = delta.where(delta > 0, 0.0).rolling(window=period).mean()
-    loss = (-delta.where(delta < 0, 0.0)).rolling(window=period).mean()
+    gain = delta.where(delta > 0, 0.0).ewm(alpha=1/period, min_periods=period, adjust=False).mean()
+    loss = (-delta.where(delta < 0, 0.0)).ewm(alpha=1/period, min_periods=period, adjust=False).mean()
     rs = gain / loss.replace(0, float("nan"))
     val = (100.0 - (100.0 / (1.0 + rs))).iloc[-1]
     return round(float(val), 1) if pd.notna(val) and not math.isinf(val) else 50.0
